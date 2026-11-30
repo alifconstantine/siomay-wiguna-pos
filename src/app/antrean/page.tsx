@@ -4,8 +4,10 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useQuery } from "convex/react";
+import { motion } from "motion/react";
 import { api } from "@convex/_generated/api";
 import { CustomerHeader } from "@/components/CustomerHeader";
+import { useCustomerUi } from "@/components/CustomerUiContext";
 import { QueueSectionSkeleton } from "@/components/Skeletons";
 import {
   CUSTOMER_CART_KEY,
@@ -16,12 +18,15 @@ import {
 
 function QueueContent() {
   const searchParams = useSearchParams();
+  const { setCartSummary, setMobileTab } = useCustomerUi();
   const orders = useQuery(api.orders.listOrders);
   const menuItems = useQuery(api.menu.listMenu);
 
   const [trackedCode, setTrackedCode] = useState<string>("");
   const [codeInput, setCodeInput] = useState<string>("");
-  const [savedCart, setSavedCart] = useState<{ menuSlug: string; qty: number }[]>([]);
+  const [savedCart, setSavedCart] = useState<
+    { menuSlug: string; qty: number }[]
+  >([]);
 
   useEffect(() => {
     try {
@@ -50,7 +55,8 @@ function QueueContent() {
   }, [searchParams]);
 
   const { cartCount, cartTotal } = useMemo(() => {
-    if (!menuItems || savedCart.length === 0) return { cartCount: 0, cartTotal: 0 };
+    if (!menuItems || savedCart.length === 0)
+      return { cartCount: 0, cartTotal: 0 };
     let count = 0;
     let total = 0;
     for (const line of savedCart) {
@@ -63,7 +69,13 @@ function QueueContent() {
     return { cartCount: count, cartTotal: total };
   }, [savedCart, menuItems]);
 
-  const readyOrders = orders ? orders.filter((o) => o.status === "siap_bayar") : [];
+  useEffect(() => {
+    setCartSummary(cartCount, cartTotal);
+  }, [cartCount, cartTotal, setCartSummary]);
+
+  const readyOrders = orders
+    ? orders.filter((o) => o.status === "siap_bayar")
+    : [];
   const preparingOrders = orders
     ? orders.filter((o) => o.status === "packing" || o.status === "masuk")
     : [];
@@ -81,10 +93,14 @@ function QueueContent() {
   };
 
   const statusText: Record<string, string> = {
-    masuk: "Pembayaran terverifikasi. Pesanan Anda sudah masuk antrean dapur.",
-    packing: "Staf sedang menyiapkan dan memeriksa kelengkapan pesanan Anda.",
-    siap_bayar: "Pesanan Anda sudah siap! Silakan tunjukkan kode ini di meja kasir.",
-    selesai: "Pesanan telah diserahkan. Terima kasih sudah memesan Siomay Wiguna!",
+    masuk:
+      "Pembayaran terverifikasi. Pesanan Anda sudah masuk antrean dapur.",
+    packing:
+      "Staf sedang menyiapkan dan memeriksa kelengkapan pesanan Anda.",
+    siap_bayar:
+      "Pesanan Anda sudah siap! Silakan tunjukkan kode ini di meja kasir.",
+    selesai:
+      "Pesanan telah diserahkan. Terima kasih sudah memesan Siomay Wiguna!",
   };
 
   function handleTrackSubmit(e: React.FormEvent) {
@@ -100,12 +116,7 @@ function QueueContent() {
 
   return (
     <div className="cust-shell">
-      <CustomerHeader
-        active="queue"
-        mobileTab="antrean"
-        cartCount={cartCount}
-        cartTotal={cartTotal}
-      />
+      <CustomerHeader active="queue" />
 
       <main className="queue-page view-enter">
         <div className="queue-container">
@@ -113,7 +124,8 @@ function QueueContent() {
             <div>
               <h1 className="queue-heading">Antrean Pesanan Siomay Wiguna</h1>
               <p className="queue-lead">
-                Status diperbarui otomatis saat pesanan diproses di dapur dan kasir.
+                Status diperbarui otomatis saat pesanan diproses di dapur dan
+                kasir.
               </p>
             </div>
 
@@ -125,21 +137,33 @@ function QueueContent() {
                 placeholder="Cek kode (WB-101)"
                 aria-label="Lacak kode pesanan"
               />
-              <button type="submit" className="btn-secondary-sm">
+              <button type="submit" className="btn-tonal-sm">
                 Lacak
               </button>
-              <Link href="/" className="btn-primary-sm">
+              <Link
+                href="/"
+                className="btn-primary-sm"
+                onClick={() => setMobileTab("menu")}
+              >
                 + Pesan Lagi
               </Link>
             </form>
           </div>
 
           {trackedOrder && (
-            <section className="tracker-card view-enter" aria-label="Status Pesanan Anda">
+            <motion.section
+              className="tracker-card"
+              aria-label="Status Pesanan Anda"
+              initial={{ opacity: 0, y: 12, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ type: "spring", stiffness: 420, damping: 28 }}
+            >
               <div className="tracker-head">
                 <div>
                   <div className="tracker-id-row">
-                    <span className="tracker-code mono">#{trackedOrder.code}</span>
+                    <span className="tracker-code mono">
+                      #{trackedOrder.code}
+                    </span>
                     <span className="badge-green">
                       {trackedOrder.paymentStatus === "lunas"
                         ? `Lunas • ${trackedOrder.paymentMethod || "Website"}`
@@ -192,24 +216,34 @@ function QueueContent() {
                     .map((it) => `${it.qty}× ${it.name}`)
                     .join(" • ")}
                 </span>
-                <strong className="mono" style={{ color: "var(--green-ink)" }}>
+                <strong
+                  className="mono"
+                  style={{ color: "var(--md-sys-color-primary)" }}
+                >
                   {formatRp(getOrderTotal(trackedOrder.items))}
                 </strong>
               </div>
-            </section>
+            </motion.section>
           )}
 
           {/* Section 1: Ready */}
-          <section className="queue-section queue-section--ready" aria-label="Pesanan Siap Diambil">
+          <section
+            className="queue-section queue-section--ready"
+            aria-label="Pesanan Siap Diambil"
+          >
             <div className="queue-section-head">
               <h2>Siap Diambil di Kasir</h2>
-              <span className="badge-green mono">{readyOrders.length} siap</span>
+              <span className="badge-green mono">
+                {readyOrders.length} siap
+              </span>
             </div>
 
             {!orders ? (
               <QueueSectionSkeleton count={2} />
             ) : readyOrders.length === 0 ? (
-              <p className="queue-lead">Belum ada nomor antrean yang siap diambil.</p>
+              <p className="queue-lead">
+                Belum ada nomor antrean yang siap diambil.
+              </p>
             ) : (
               <div className="ready-grid">
                 {readyOrders.map((o) => {
@@ -217,8 +251,9 @@ function QueueContent() {
                     trackedCode &&
                     o.code.toUpperCase() === trackedCode.toUpperCase();
                   return (
-                    <div
+                    <motion.div
                       key={o._id}
+                      layout
                       className={`ready-tile ${isMine ? "is-mine" : ""}`}
                     >
                       <span className="ready-tile-code mono">#{o.code}</span>
@@ -228,7 +263,7 @@ function QueueContent() {
                           ? "Sudah Lunas • Langsung Ambil"
                           : o.fulfillment}
                       </span>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -236,7 +271,10 @@ function QueueContent() {
           </section>
 
           {/* Section 2: Preparing */}
-          <section className="queue-section" aria-label="Pesanan Sedang Disiapkan">
+          <section
+            className="queue-section"
+            aria-label="Pesanan Sedang Disiapkan"
+          >
             <div className="queue-section-head">
               <h2>Sedang Disiapkan</h2>
               <span className="badge-amber mono">
@@ -247,7 +285,9 @@ function QueueContent() {
             {!orders ? (
               <QueueSectionSkeleton count={3} />
             ) : preparingOrders.length === 0 ? (
-              <p className="queue-lead">Belum ada pesanan yang sedang diproses.</p>
+              <p className="queue-lead">
+                Belum ada pesanan yang sedang diproses.
+              </p>
             ) : (
               <div className="prep-list">
                 {preparingOrders.map((o) => {
@@ -255,8 +295,9 @@ function QueueContent() {
                     trackedCode &&
                     o.code.toUpperCase() === trackedCode.toUpperCase();
                   return (
-                    <div
+                    <motion.div
                       key={o._id}
+                      layout
                       className={`prep-tile ${isMine ? "is-mine" : ""}`}
                     >
                       <div>
@@ -270,7 +311,7 @@ function QueueContent() {
                       >
                         {o.status === "packing" ? "Dipacking" : "Antre"}
                       </span>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -287,7 +328,7 @@ export default function CustomerQueuePage() {
     <Suspense
       fallback={
         <div className="cust-shell">
-          <CustomerHeader active="queue" mobileTab="antrean" />
+          <CustomerHeader active="queue" />
           <main className="queue-page">
             <div className="queue-container">
               <section className="queue-section">

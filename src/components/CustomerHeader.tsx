@@ -3,33 +3,19 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useQuery } from "convex/react";
+import { LayoutGroup, motion } from "motion/react";
 import { api } from "@convex/_generated/api";
-import {
-  BagIcon,
-  BoardIcon,
-  MenuGridIcon,
-  WigunaEmblem,
-} from "@/components/Icons";
-import { formatRp, getCurrentWibTime } from "@/lib/format";
+import { WigunaEmblem } from "@/components/Icons";
+import { useCustomerUi } from "@/components/CustomerUiContext";
+import { getCurrentWibTime } from "@/lib/format";
 
 interface CustomerHeaderProps {
   active: "order" | "queue";
-  mobileTab?: "menu" | "pesanan" | "antrean";
-  cartCount?: number;
-  cartTotal?: number;
-  onSelectMenu?: () => void;
-  onSelectPesanan?: () => void;
 }
 
-export function CustomerHeader({
-  active,
-  mobileTab,
-  cartCount = 0,
-  cartTotal = 0,
-  onSelectMenu,
-  onSelectPesanan,
-}: CustomerHeaderProps) {
+export function CustomerHeader({ active }: CustomerHeaderProps) {
   const orders = useQuery(api.orders.listOrders);
+  const { setMobileTab } = useCustomerUi();
   const [clock, setClock] = useState("12:00 WIB");
 
   useEffect(() => {
@@ -42,156 +28,70 @@ export function CustomerHeader({
     ? orders.filter((o) => o.status !== "selesai").length
     : 0;
 
-  const currentMobileTab =
-    mobileTab ?? (active === "queue" ? "antrean" : "menu");
-
-  const showPriceBubble =
-    cartCount > 0 && currentMobileTab !== "pesanan";
-
   return (
-    <>
-      <header className="cust-header">
-        <Link href="/" className="cust-brand" onClick={() => onSelectMenu?.()}>
-          <div className="brand-emblem">
-            <WigunaEmblem />
-          </div>
-          <div>
-            <span className="cust-title" style={{ display: "block" }}>
-              Siomay Wiguna
-            </span>
-            <span className="cust-sub">Jl. Cilolohan No. 2, Tasikmalaya</span>
-          </div>
-        </Link>
+    <header className="cust-header">
+      <Link href="/" className="cust-brand" onClick={() => setMobileTab("menu")}>
+        <div className="brand-emblem">
+          <WigunaEmblem />
+        </div>
+        <div>
+          <span className="cust-title" style={{ display: "block" }}>
+            Siomay Wiguna
+          </span>
+          <span className="cust-sub">Jl. Cilolohan No. 2, Tasikmalaya</span>
+        </div>
+      </Link>
 
-        {/* Desktop / Tablet Top Tabs */}
+      {/* Desktop / Tablet M3 Expressive Pill Tabs */}
+      <LayoutGroup id="m3-desktop-cust-tabs">
         <nav className="cust-tabs" aria-label="Menu Pelanggan">
           <Link
             href="/"
             className={`cust-tab ${active === "order" ? "is-active" : ""}`}
+            onClick={() => setMobileTab("menu")}
           >
-            Pesan Menu
+            {active === "order" && (
+              <motion.span
+                layoutId="m3-desktop-tab-pill"
+                className="cust-tab-pill-bg"
+                transition={{
+                  type: "spring",
+                  stiffness: 460,
+                  damping: 28,
+                }}
+              />
+            )}
+            <span>Pesan Menu</span>
           </Link>
           <Link
             href="/antrean"
             className={`cust-tab ${active === "queue" ? "is-active" : ""}`}
           >
-            Antrean
+            {active === "queue" && (
+              <motion.span
+                layoutId="m3-desktop-tab-pill"
+                className="cust-tab-pill-bg"
+                transition={{
+                  type: "spring",
+                  stiffness: 460,
+                  damping: 28,
+                }}
+              />
+            )}
+            <span>Antrean</span>
             {activeQueueCount > 0 && (
               <span className="cust-tab-badge mono">{activeQueueCount}</span>
             )}
           </Link>
         </nav>
+      </LayoutGroup>
 
-        <div className="cust-header-right">
-          <span className="cust-clock mono">{clock}</span>
-          <Link href="/login" className="cust-staff-link">
-            POS Staf
-          </Link>
-        </div>
-      </header>
-
-      {/* Mobile 3-Tab Bottom Navigation Bar with Centered Speech-Bubble Price Callout */}
-      <nav className="cust-bottom-nav" aria-label="Navigasi Pelanggan Mobile">
-        {/* Tab 1: Menu */}
-        {onSelectMenu ? (
-          <button
-            type="button"
-            className={`cust-bottom-item ${
-              currentMobileTab === "menu" ? "is-active" : ""
-            }`}
-            onClick={onSelectMenu}
-          >
-            <MenuGridIcon className="w-5 h-5" />
-            <span>Menu</span>
-          </button>
-        ) : (
-          <Link
-            href="/"
-            className={`cust-bottom-item ${
-              currentMobileTab === "menu" ? "is-active" : ""
-            }`}
-          >
-            <MenuGridIcon className="w-5 h-5" />
-            <span>Menu</span>
-          </Link>
-        )}
-
-        {/* Tab 2 (Center): Pesanan + Message-Callout Price Bubble */}
-        <div className="cust-bottom-slot">
-          {showPriceBubble &&
-            (onSelectPesanan ? (
-              <button
-                type="button"
-                className="price-callout"
-                onClick={onSelectPesanan}
-                aria-label={`Lihat pesanan sebesar ${formatRp(cartTotal)}`}
-              >
-                <span className="price-callout-val mono">
-                  {formatRp(cartTotal)}
-                </span>
-              </button>
-            ) : (
-              <Link
-                href="/?tab=pesanan"
-                className="price-callout"
-                aria-label={`Lihat pesanan sebesar ${formatRp(cartTotal)}`}
-              >
-                <span className="price-callout-val mono">
-                  {formatRp(cartTotal)}
-                </span>
-              </Link>
-            ))}
-
-          {onSelectPesanan ? (
-            <button
-              type="button"
-              className={`cust-bottom-item ${
-                currentMobileTab === "pesanan" ? "is-active" : ""
-              }`}
-              onClick={onSelectPesanan}
-            >
-              <span className="cust-bottom-icon-wrap">
-                <BagIcon className="w-5 h-5" />
-                {cartCount > 0 && (
-                  <span className="cust-bottom-badge mono">{cartCount}</span>
-                )}
-              </span>
-              <span>Pesanan</span>
-            </button>
-          ) : (
-            <Link
-              href="/?tab=pesanan"
-              className={`cust-bottom-item ${
-                currentMobileTab === "pesanan" ? "is-active" : ""
-              }`}
-            >
-              <span className="cust-bottom-icon-wrap">
-                <BagIcon className="w-5 h-5" />
-                {cartCount > 0 && (
-                  <span className="cust-bottom-badge mono">{cartCount}</span>
-                )}
-              </span>
-              <span>Pesanan</span>
-            </Link>
-          )}
-        </div>
-
-        {/* Tab 3: Antrean */}
-        <Link
-          href="/antrean"
-          className={`cust-bottom-item ${
-            currentMobileTab === "antrean" ? "is-active" : ""
-          }`}
-        >
-          <span className="cust-bottom-icon-wrap">
-            <BoardIcon className="w-5 h-5" />
-            {activeQueueCount > 0 && (
-              <span className="cust-bottom-badge mono">{activeQueueCount}</span>
-            )}
-          </span>
-          <span>Antrean</span>
+      <div className="cust-header-right">
+        <span className="cust-clock mono">{clock}</span>
+        <Link href="/login" className="cust-staff-link">
+          POS Staf
         </Link>
-      </nav>
-    </>
+      </div>
+    </header>
   );
 }

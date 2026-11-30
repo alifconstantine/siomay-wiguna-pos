@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
+import { motion } from "motion/react";
 import { api } from "@convex/_generated/api";
 import { ArrowRightIcon, WigunaEmblem } from "@/components/Icons";
 import { STAFF_TOKEN_KEY } from "@/lib/format";
@@ -59,7 +60,12 @@ export default function StaffLoginPage() {
 
   return (
     <main className="login-page">
-      <div className="login-card">
+      <motion.div
+        className="login-card"
+        initial={{ opacity: 0, y: 18, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 420, damping: 28 }}
+      >
         <div className="login-brand">
           <div className="brand-emblem">
             <WigunaEmblem />
@@ -119,7 +125,7 @@ export default function StaffLoginPage() {
           Hanya email staf terverifikasi Siomay Wiguna yang dapat masuk ke
           sistem POS.
         </p>
-      </div>
+      </motion.div>
 
       <Link href="/" className="login-back-link">
         ← Kembali ke Halaman Pemesanan

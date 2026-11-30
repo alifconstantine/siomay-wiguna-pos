@@ -1,68 +1,89 @@
 @import "tailwindcss";
 
 :root {
-  /* Committed Siomay Wiguna Botanical Green Shell */
-  --rail-bg: #0E3A24;
-  --rail-hover: #164F33;
-  --rail-active: #1D6A44;
-  --rail-border: rgba(255, 255, 255, 0.14);
-  --rail-ink: #EEF6F1;
-  --rail-muted: #A9CCB8;
+  /* ========================================================================
+     Material Design 3 Expressive — Official HCT Tonal Palette
+     Seed: #15623D (Siomay Wiguna Botanical Green, Hue 159.5°)
+     Generated with @material/material-color-utilities
+     ======================================================================== */
+  --md-sys-color-primary: #00623a;
+  --md-sys-color-primary-hover: #005230;
+  --md-sys-color-primary-active: #004327;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #94f7ba;
+  --md-sys-color-on-primary-container: #002110;
+  --md-sys-color-primary-fixed: #94f7ba;
+  --md-sys-color-primary-fixed-dim: #78daa0;
+  --md-sys-color-on-primary-fixed-variant: #005230;
 
-  /* Calm Botanical Paper Surfaces */
-  --surface-ground: #F3F7F4;
-  --surface-card: #FFFFFF;
-  --surface-subtle: #E9F0EC;
+  --md-sys-color-secondary: #4e6354;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #d1e8d5;
+  --md-sys-color-on-secondary-container: #0c1f14;
 
-  --border-subtle: #D8E4DC;
-  --border-strong: #B6CBBF;
+  --md-sys-color-tertiary: #3b6470;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #bfe9f8;
+  --md-sys-color-on-tertiary-container: #001f27;
 
-  /* High-Contrast Botanical Ink */
-  --ink-primary: #10241A;
-  --ink-secondary: #3B5648;
-  --ink-muted: #546F61;
+  --md-sys-color-warning: #875200;
+  --md-sys-color-warning-container: #ffe4c9;
+  --md-sys-color-on-warning-container: #392000;
 
-  /* Primary Action Green */
-  --green-primary: #15623D;
-  --green-hover: #0F4D2F;
-  --green-active: #0B3B23;
-  --green-tint: #E4F3EA;
-  --green-tint-border: #AAD6BB;
-  --green-ink: #0E4A2D;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
 
-  /* Semantic Status Tokens */
-  --masuk-bg: #E7F3F7;
-  --masuk-border: #B3D6E2;
-  --masuk-ink: #0E5267;
-  --masuk-dot: #157593;
+  /* M3 Tonal Surface Ladder */
+  --md-sys-color-surface: #f8faf5;
+  --md-sys-color-surface-dim: #d9dbd6;
+  --md-sys-color-surface-bright: #f8faf5;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f2f4ef;
+  --md-sys-color-surface-container: #edeeea;
+  --md-sys-color-surface-container-high: #e7e9e4;
+  --md-sys-color-surface-container-highest: #e1e3de;
 
-  --packing-bg: #FDF3E2;
-  --packing-border: #E8CA96;
-  --packing-ink: #844807;
-  --packing-dot: #C77210;
+  --md-sys-color-on-surface: #191c1a;
+  --md-sys-color-on-surface-variant: #414942;
+  --md-sys-color-outline: #717972;
+  --md-sys-color-outline-variant: #c0c9c0;
 
-  --ready-bg: #E4F3EA;
-  --ready-border: #A8D6BA;
-  --ready-ink: #0E502F;
-  --ready-dot: #167548;
+  --md-sys-color-inverse-surface: #2e312e;
+  --md-sys-color-inverse-on-surface: #f0f1ed;
+  --md-sys-color-inverse-primary: #78daa0;
+  --md-sys-color-scrim: rgba(25, 28, 26, 0.38);
 
-  --alert-bg: #FCECE8;
-  --alert-border: #E6B7AB;
-  --alert-ink: #972B14;
+  /* M3 Expressive Shape Scale */
+  --md-shape-xs: 8px;
+  --md-shape-sm: 12px;
+  --md-shape-md: 16px;
+  --md-shape-lg: 20px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 9999px;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 14px;
-  --radius-pill: 999px;
+  /* M3 Elevation Levels */
+  --md-elev-1: 0 1px 2px rgba(0, 33, 16, 0.06), 0 1px 3px 1px rgba(0, 33, 16, 0.04);
+  --md-elev-2: 0 2px 6px rgba(0, 33, 16, 0.08), 0 1px 2px rgba(0, 33, 16, 0.05);
+  --md-elev-3: 0 8px 24px rgba(0, 33, 16, 0.14), 0 2px 6px rgba(0, 33, 16, 0.08);
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 150ms;
-  --dur-med: 200ms;
+  /* M3 Expressive Motion Curves */
+  --md-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-ease-expressive: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --md-dur-fast: 160ms;
+  --md-dur-med: 260ms;
+
+  /* Legacy aliases for inline styles */
+  --ink-primary: var(--md-sys-color-on-surface);
+  --ink-secondary: var(--md-sys-color-on-surface-variant);
+  --green-ink: var(--md-sys-color-primary);
+  --border-strong: var(--md-sys-color-outline);
 }
 
 @theme inline {
-  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-m3-sans), system-ui, sans-serif;
+  --font-mono: var(--font-m3-mono), ui-monospace, monospace;
 }
 
 *,
@@ -75,17 +96,18 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: var(--surface-ground);
-  color: var(--ink-primary);
-  font-family: var(--font-plex-sans), system-ui, -apple-system, sans-serif;
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--font-m3-sans), system-ui, -apple-system, sans-serif;
   font-size: 14px;
-  line-height: 1.45;
-  caret-color: var(--green-primary);
+  line-height: 1.48;
+  caret-color: var(--md-sys-color-primary);
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: var(--green-tint);
-  color: var(--green-ink);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
 }
 
 ::-webkit-scrollbar {
@@ -98,8 +120,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 999px;
+  background: var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--md-sys-color-outline);
 }
 
 button,
@@ -115,175 +141,243 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--green-primary);
+  outline: 2.5px solid var(--md-sys-color-primary);
   outline-offset: 2px;
 }
 
 .mono {
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-family: var(--font-m3-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
-   Shared Buttons, Controls & Tags
+   M3 Expressive Buttons (Pill Shape + State Layers + Tactile Bounce)
    ========================================================================== */
 .btn-primary,
 .btn-primary-sm,
 .btn-secondary-sm,
-.btn-ghost-sm {
+.btn-tonal-sm,
+.btn-ghost-sm,
+.btn-danger-sm {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   font-weight: 600;
-  border-radius: var(--radius-sm);
+  letter-spacing: 0.005em;
+  border-radius: var(--md-shape-full);
   border: none;
   text-decoration: none;
-  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition:
+    background var(--md-dur-fast) var(--md-ease-standard),
+    border-color var(--md-dur-fast) var(--md-ease-standard),
+    color var(--md-dur-fast) var(--md-ease-standard),
+    box-shadow var(--md-dur-fast) var(--md-ease-standard),
+    transform 180ms var(--md-ease-expressive);
+}
+
+.btn-primary:active:not(:disabled),
+.btn-primary-sm:active:not(:disabled),
+.btn-secondary-sm:active:not(:disabled),
+.btn-tonal-sm:active:not(:disabled),
+.btn-danger-sm:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn-primary {
-  min-height: 48px;
-  padding: 0 20px;
-  background: var(--green-primary);
-  color: #FFFFFF;
+  min-height: 50px;
+  padding: 0 24px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
   font-size: 14.5px;
+  box-shadow: var(--md-elev-1);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--green-hover);
-}
-
-.btn-primary:active:not(:disabled) {
-  background: var(--green-active);
+  background: var(--md-sys-color-primary-hover);
+  box-shadow: var(--md-elev-2);
 }
 
 .btn-primary:disabled {
-  background: #DCE6DF;
-  color: #486355;
-  border: 1px solid #C2D4C8;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  box-shadow: none;
+  opacity: 0.72;
   cursor: not-allowed;
 }
 
 .btn-primary-sm {
-  min-height: 40px;
-  padding: 0 16px;
-  background: var(--green-primary);
-  color: #FFFFFF;
+  min-height: 42px;
+  padding: 0 20px;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
   font-size: 13.5px;
+  box-shadow: var(--md-elev-1);
 }
 
 .btn-primary-sm:hover:not(:disabled) {
-  background: var(--green-hover);
+  background: var(--md-sys-color-primary-hover);
+  box-shadow: var(--md-elev-2);
 }
 
 .btn-primary-sm:disabled {
-  background: #DCE6DF;
-  color: #486355;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
+  box-shadow: none;
+  opacity: 0.72;
   cursor: not-allowed;
 }
 
+/* M3 Outlined / Tonal Secondary Button */
 .btn-secondary-sm {
-  min-height: 38px;
-  padding: 0 14px;
-  background: var(--surface-card);
-  border: 1px solid var(--border-strong);
-  color: var(--green-ink);
-  font-size: 13px;
+  min-height: 40px;
+  padding: 0 18px;
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline);
+  color: var(--md-sys-color-primary);
+  font-size: 13.5px;
 }
 
-.btn-secondary-sm:hover {
-  background: var(--green-tint);
-  border-color: var(--green-primary);
+.btn-secondary-sm:hover:not(:disabled) {
+  background: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
+.btn-tonal-sm {
+  min-height: 40px;
+  padding: 0 18px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: 13.5px;
+}
+
+.btn-tonal-sm:hover:not(:disabled) {
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+}
+
+/* M3 Text Button */
 .btn-ghost-sm {
-  min-height: 34px;
-  padding: 0 10px;
+  min-height: 36px;
+  padding: 0 14px;
   background: transparent;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-primary);
   font-size: 13px;
 }
 
 .btn-ghost-sm:hover {
-  background: var(--surface-subtle);
-  color: var(--ink-primary);
+  background: rgba(0, 98, 58, 0.08);
+}
+
+.btn-danger-sm {
+  min-height: 40px;
+  padding: 0 20px;
+  background: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+  font-size: 13.5px;
+}
+
+.btn-danger-sm:hover {
+  background: #93000a;
 }
 
 .btn-block {
   width: 100%;
 }
 
+/* ==========================================================================
+   M3 Segmented Pills & Filter Chips
+   ========================================================================== */
 .segmented {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px;
-  border-radius: 10px;
-  background: var(--surface-subtle);
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-surface-container-high);
+  flex-wrap: wrap;
 }
 
 .seg-btn {
+  position: relative;
   min-height: 36px;
-  padding: 0 14px;
-  border-radius: 7px;
+  padding: 0 16px;
+  border-radius: var(--md-shape-full);
   border: none;
   background: transparent;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--ink-secondary);
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  color: var(--md-sys-color-on-surface-variant);
+  z-index: 1;
+  transition: color var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .seg-btn:hover {
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
 }
 
 .seg-btn.is-active {
-  background: var(--green-primary);
-  color: #FFFFFF;
+  color: var(--md-sys-color-on-primary);
 }
 
+.seg-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-primary);
+  z-index: -1;
+  box-shadow: var(--md-elev-1);
+}
+
+/* M3 Pill Search Bar */
 .search-field {
   position: relative;
   display: flex;
   align-items: center;
-  width: 240px;
+  width: 260px;
 }
 
 .search-field--sm {
-  width: 200px;
+  width: 220px;
 }
 
 .search-field svg {
   position: absolute;
-  left: 12px;
-  width: 16px;
-  height: 16px;
-  color: var(--ink-muted);
+  left: 16px;
+  width: 17px;
+  height: 17px;
+  color: var(--md-sys-color-on-surface-variant);
   pointer-events: none;
 }
 
 .search-field input {
   width: 100%;
-  height: 40px;
-  padding: 0 14px 0 38px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-card);
+  height: 44px;
+  padding: 0 16px 0 44px;
+  border-radius: var(--md-shape-full);
+  border: 1px solid transparent;
+  background: var(--md-sys-color-surface-container-high);
   font-size: 13.5px;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
+  transition:
+    background var(--md-dur-fast) var(--md-ease-standard),
+    border-color var(--md-dur-fast) var(--md-ease-standard),
+    box-shadow var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .search-field input::placeholder {
-  color: var(--ink-muted);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .search-field input:focus {
   outline: none;
-  border-color: var(--green-primary);
+  background: var(--md-sys-color-surface-container-lowest);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 98, 58, 0.12);
 }
 
+/* M3 Assist / Status Chips & Badges */
 .channel-tag,
 .badge-green,
 .badge-amber,
@@ -293,66 +387,57 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  border-radius: var(--md-shape-xs);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
+.channel-tag--WEB,
+.badge-green {
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.channel-tag--DI,
+.badge-blue {
+  background: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.badge-amber {
+  background: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-warning-container);
+}
+
 .badge-muted {
-  background: var(--surface-subtle);
-  color: var(--ink-secondary);
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .badge-alert {
-  background: var(--alert-bg);
-  color: var(--alert-ink);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
 }
 
-.btn-danger-sm {
-  min-height: 38px;
-  padding: 0 16px;
-  border-radius: var(--radius-sm);
-  border: none;
-  background: #B9381E;
-  color: #FFFFFF;
-  font-size: 13px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn-danger-sm:hover {
-  background: #972B14;
-}
-
-/* Smooth Purposeful View Transitions & Shimmer Skeletons */
+/* ==========================================================================
+   M3 View Transitions & Shimmer Skeletons
+   ========================================================================== */
 @keyframes viewEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 .view-enter {
-  animation: viewEnter 220ms var(--ease-out) both;
-}
-
-@keyframes bubblePop {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 6px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(1);
-  }
+  animation: viewEnter 260ms var(--md-ease-standard) both;
 }
 
 @keyframes skelShimmer {
@@ -367,31 +452,20 @@ button {
 .skel {
   background: linear-gradient(
     90deg,
-    #E6EFEA 25%,
-    #F0F6F2 50%,
-    #E6EFEA 75%
-  );
-  background-size: 200% 100%;
-  animation: skelShimmer 1.4s ease-in-out infinite;
-}
-
-.skel-dark {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.08) 25%,
-    rgba(255, 255, 255, 0.16) 50%,
-    rgba(255, 255, 255, 0.08) 75%
+    var(--md-sys-color-surface-container) 25%,
+    var(--md-sys-color-surface-container-lowest) 50%,
+    var(--md-sys-color-surface-container) 75%
   );
   background-size: 200% 100%;
   animation: skelShimmer 1.4s ease-in-out infinite;
 }
 
 .skel-line {
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .skel-pill {
-  border-radius: 8px;
+  border-radius: var(--md-shape-full);
 }
 
 .skel-card {
@@ -401,52 +475,44 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .view-enter,
-  .price-callout,
-  .skel,
-  .skel-dark {
+  .skel {
     animation: none;
   }
 }
 
-.channel-tag--WEB,
-.badge-green {
-  background: var(--green-tint);
-  color: var(--green-ink);
-}
-
-.channel-tag--DI,
-.badge-blue {
-  background: var(--masuk-bg);
-  color: var(--masuk-ink);
-}
-
-.badge-amber {
-  background: var(--packing-bg);
-  color: var(--packing-ink);
-}
-
-/* Form Controls */
+/* ==========================================================================
+   M3 Outlined Text Fields & Segmented Choice Group
+   ========================================================================== */
 .field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
+  min-width: 0;
 }
 
 .field label {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--md-sys-color-on-surface-variant);
+  padding-left: 2px;
 }
 
 .field input,
 .field select {
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-card);
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--md-shape-sm);
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
   font-size: 13.5px;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
+  text-overflow: ellipsis;
+  transition:
+    border-color var(--md-dur-fast) var(--md-ease-standard),
+    box-shadow var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .field select {
@@ -454,16 +520,16 @@ button {
 }
 
 .field input::placeholder,
-.search-field input::placeholder,
 .track-form input::placeholder {
-  color: var(--ink-muted);
+  color: #5c655e;
   opacity: 1;
 }
 
 .field input:focus,
 .field select:focus {
   outline: none;
-  border-color: var(--green-primary);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 98, 58, 0.12);
 }
 
 .form-row {
@@ -475,33 +541,43 @@ button {
 .channel-group {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-surface-container);
 }
 
 .channel-btn {
   min-height: 38px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-card);
+  border-radius: var(--md-shape-full);
+  border: none;
+  background: transparent;
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink-secondary);
-  transition: all var(--dur-fast) var(--ease-out);
+  color: var(--md-sys-color-on-surface-variant);
+  transition:
+    background var(--md-dur-fast) var(--md-ease-standard),
+    color var(--md-dur-fast) var(--md-ease-standard),
+    transform 180ms var(--md-ease-expressive);
 }
 
 .channel-btn:hover {
-  border-color: var(--green-primary);
-  color: var(--green-ink);
+  color: var(--md-sys-color-on-surface);
+}
+
+.channel-btn:active {
+  transform: scale(0.97);
 }
 
 .channel-btn.is-selected {
-  background: var(--green-primary);
-  border-color: var(--green-primary);
-  color: #FFFFFF;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 700;
+  box-shadow: var(--md-elev-1);
 }
 
 /* ==========================================================================
-   CUSTOMER HEADER & SHELL (/ and /antrean)
+   CUSTOMER M3 TOP APP BAR & SHELL (/ and /antrean)
    ========================================================================== */
 .cust-shell {
   display: flex;
@@ -509,14 +585,15 @@ button {
   height: 100dvh;
   width: 100%;
   overflow: hidden;
-  background: var(--surface-ground);
+  background: var(--md-sys-color-surface);
 }
 
 .cust-header {
-  height: 68px;
+  height: 70px;
   flex-shrink: 0;
-  background: var(--rail-bg);
-  color: var(--rail-ink);
+  background: var(--md-sys-color-surface-container-low);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface);
   padding: 0 28px;
   display: flex;
   align-items: center;
@@ -533,70 +610,83 @@ button {
 }
 
 .brand-emblem {
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
-  background: var(--rail-active);
-  color: #FFFFFF;
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: var(--md-elev-1);
 }
 
 .cust-title {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--md-sys-color-on-surface);
   line-height: 1.2;
 }
 
 .cust-sub {
   font-size: 12px;
-  color: var(--rail-muted);
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
 }
 
+/* Desktop M3 Pill Tabs */
 .cust-tabs {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.08);
+  gap: 4px;
+  background: var(--md-sys-color-surface-container-high);
   padding: 4px;
-  border-radius: 10px;
+  border-radius: var(--md-shape-full);
 }
 
 .cust-tab {
+  position: relative;
   min-height: 40px;
-  padding: 0 18px;
-  border-radius: 8px;
+  padding: 0 20px;
+  border-radius: var(--md-shape-full);
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
-  color: var(--rail-muted);
+  color: var(--md-sys-color-on-surface-variant);
   text-decoration: none;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  z-index: 1;
+  transition: color var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .cust-tab:hover {
-  color: #FFFFFF;
+  color: var(--md-sys-color-on-surface);
 }
 
 .cust-tab.is-active {
-  background: var(--rail-active);
-  color: #FFFFFF;
+  color: var(--md-sys-color-on-primary);
+}
+
+.cust-tab-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-primary);
+  z-index: -1;
+  box-shadow: var(--md-elev-1);
 }
 
 .cust-tab-badge {
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
-  border-radius: var(--radius-pill);
-  background: #D9F2E2;
-  color: #0B3B23;
-  font-size: 12px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  font-size: 11.5px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -606,39 +696,47 @@ button {
 .cust-header-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .cust-clock {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: var(--rail-muted);
+  color: var(--md-sys-color-on-surface-variant);
+  background: var(--md-sys-color-surface-container-high);
+  padding: 6px 12px;
+  border-radius: var(--md-shape-full);
 }
 
 .cust-staff-link {
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--rail-border);
-  color: #FFFFFF;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: var(--md-shape-full);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-primary);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  transition: background var(--dur-fast) var(--ease-out);
+  transition:
+    background var(--md-dur-fast) var(--md-ease-standard),
+    border-color var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .cust-staff-link:hover {
-  background: var(--rail-hover);
+  background: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 /* ==========================================================================
-   POS & CUSTOMER ORDERING SPLIT LAYOUT
+   POS & CUSTOMER ORDERING SPLIT LAYOUT (M3 Two-Pane Expressive)
    ========================================================================== */
 .pos-layout {
   display: grid;
-  grid-template-columns: 1fr 400px;
+  grid-template-columns: 1fr 404px;
   flex: 1;
   min-height: 0;
   overflow: hidden;
@@ -648,14 +746,14 @@ button {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 22px 28px;
+  padding: 24px 28px;
   gap: 20px;
   overflow: hidden;
 }
 
 .catalog-toolbar {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 14px;
   flex-shrink: 0;
@@ -664,33 +762,45 @@ button {
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
   gap: 16px;
   overflow-y: auto;
   padding-right: 4px;
-  padding-bottom: 24px;
+  padding-bottom: 28px;
   align-content: start;
 }
 
+/* M3 Expressive Menu Card */
 .menu-tile {
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-lg);
   padding: 18px 18px 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
   cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  transition:
+    border-color var(--md-dur-fast) var(--md-ease-standard),
+    background var(--md-dur-fast) var(--md-ease-standard),
+    box-shadow var(--md-dur-fast) var(--md-ease-standard),
+    transform 200ms var(--md-ease-expressive);
 }
 
 .menu-tile:hover {
-  border-color: var(--green-primary);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: var(--md-elev-2);
+  transform: translateY(-2px);
+}
+
+.menu-tile:active {
+  transform: scale(0.985);
 }
 
 .menu-tile.is-in-cart {
-  background: #F6FBF8;
-  border-color: var(--green-primary);
+  background: #edf9f1;
+  border-color: var(--md-sys-color-primary);
+  box-shadow: var(--md-elev-1);
 }
 
 .menu-name {
@@ -698,15 +808,15 @@ button {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.015em;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
   line-height: 1.3;
 }
 
 .menu-desc {
   margin: 0;
   font-size: 13px;
-  color: var(--ink-secondary);
-  line-height: 1.45;
+  color: var(--md-sys-color-on-surface-variant);
+  line-height: 1.48;
   text-wrap: pretty;
 }
 
@@ -722,63 +832,82 @@ button {
 .menu-price {
   font-size: 15.5px;
   font-weight: 700;
-  color: var(--green-ink);
+  color: var(--md-sys-color-primary);
 }
 
+/* M3 Pill Stepper */
 .stepper {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  padding: 3px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-secondary-container);
 }
 
 .stepper-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--md-shape-full);
   border: none;
   display: grid;
   place-items: center;
-  background: var(--surface-subtle);
-  color: var(--ink-primary);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-secondary-container);
   font-weight: 700;
   font-size: 16px;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition:
+    background var(--md-dur-fast) var(--md-ease-standard),
+    color var(--md-dur-fast) var(--md-ease-standard),
+    transform 160ms var(--md-ease-expressive);
 }
 
 .stepper-btn:hover {
-  background: var(--green-primary);
-  color: #FFFFFF;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.stepper-btn:active {
+  transform: scale(0.9);
 }
 
 .stepper-val {
   min-width: 24px;
   text-align: center;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
+/* M3 Tonal Add Pill */
 .btn-add-tile {
   min-height: 36px;
-  padding: 0 14px;
-  border-radius: var(--radius-sm);
+  padding: 0 16px;
+  border-radius: var(--md-shape-full);
   border: none;
-  background: var(--green-tint);
-  color: var(--green-ink);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
   font-size: 13px;
   font-weight: 700;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition:
+    background var(--md-dur-fast) var(--md-ease-standard),
+    color var(--md-dur-fast) var(--md-ease-standard),
+    transform 180ms var(--md-ease-expressive);
 }
 
 .btn-add-tile:hover {
-  background: var(--green-primary);
-  color: #FFFFFF;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
 }
 
-/* Right Ticket / Cart Panel */
+.btn-add-tile:active {
+  transform: scale(0.95);
+}
+
+/* Right Side Sheet / Cart Panel */
 .pos-ticket {
-  background: var(--surface-card);
-  border-left: 1px solid var(--border-subtle);
+  background: var(--md-sys-color-surface-container-low);
+  border-left: 1px solid var(--md-sys-color-outline-variant);
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -787,7 +916,8 @@ button {
 
 .ticket-header {
   padding: 18px 24px 14px;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -796,26 +926,31 @@ button {
 
 .ticket-title-group {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
 }
 
 .panel-title {
   margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink-primary);
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--md-sys-color-on-surface);
 }
 
 .ticket-code {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  color: var(--green-ink);
+  color: var(--md-sys-color-on-secondary-container);
+  background: var(--md-sys-color-secondary-container);
+  padding: 3px 10px;
+  border-radius: var(--md-shape-full);
 }
 
 .ticket-form {
   padding: 16px 24px;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -824,24 +959,28 @@ button {
 
 .disclosure-btn {
   align-self: flex-start;
-  padding: 2px 0;
+  padding: 4px 10px;
+  margin-left: -10px;
+  border-radius: var(--md-shape-full);
   border: none;
   background: transparent;
   font-size: 12.5px;
-  font-weight: 600;
-  color: var(--green-ink);
+  font-weight: 700;
+  color: var(--md-sys-color-primary);
 }
 
 .disclosure-btn:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  background: rgba(0, 98, 58, 0.08);
 }
 
 .cart-list {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 8px 24px;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .cart-empty {
@@ -853,13 +992,13 @@ button {
   justify-content: center;
   text-align: center;
   gap: 6px;
-  color: var(--ink-muted);
+  color: var(--md-sys-color-on-surface-variant);
   padding: 20px;
 }
 
 .cart-empty strong {
-  font-size: 14px;
-  color: var(--ink-secondary);
+  font-size: 14.5px;
+  color: var(--md-sys-color-on-surface);
 }
 
 .cart-empty p {
@@ -873,12 +1012,10 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.cart-row:last-child {
-  border-bottom: none;
+  padding: 12px 14px;
+  border-radius: var(--md-shape-md);
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
 }
 
 .cart-row-info {
@@ -888,14 +1025,14 @@ button {
 
 .cart-row-name {
   font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-primary);
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
   display: block;
 }
 
 .cart-row-sub {
-  font-size: 12.5px;
-  color: var(--ink-muted);
+  font-size: 12px;
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .cart-row-right {
@@ -908,15 +1045,15 @@ button {
 .cart-row-total {
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-primary);
   min-width: 72px;
   text-align: right;
 }
 
 .ticket-footer {
   padding: 16px 24px 20px;
-  border-top: 1px solid var(--border-subtle);
-  background: var(--surface-card);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -931,28 +1068,31 @@ button {
 
 .summary-label {
   font-size: 14px;
-  font-weight: 600;
-  color: var(--ink-secondary);
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface-variant);
   margin-right: 8px;
 }
 
 .summary-count {
   font-size: 12.5px;
-  color: var(--ink-muted);
+  color: var(--md-sys-color-outline);
 }
 
 .summary-price {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--green-ink);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-sys-color-primary);
 }
 
-/* Mobile Bottom Navbar (Customer / & /antrean) */
-.cust-bottom-nav {
+/* Mobile Floating Pill Bottom Navigation (Hidden on Desktop) */
+.cust-bottom-dock {
   display: none;
 }
 
-/* POS Clean Order List View */
+/* ==========================================================================
+   POS ORDER LIST & ADMIN MENU LIST (M3 Expressive List Cards)
+   ========================================================================== */
 .order-list-wrap {
   flex: 1;
   min-height: 0;
@@ -961,22 +1101,23 @@ button {
 }
 
 .order-list-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-xl);
   overflow: hidden;
   max-width: 1120px;
+  box-shadow: var(--md-elev-1);
 }
 
 .order-list-row {
-  padding: 18px 22px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--md-sys-color-surface-container-high);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   cursor: pointer;
-  transition: background var(--dur-fast) var(--ease-out);
+  transition: background var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .order-list-row:last-child {
@@ -984,17 +1125,17 @@ button {
 }
 
 .order-list-row:hover {
-  background: #F7FBF8;
+  background: var(--md-sys-color-surface-container-low);
 }
 
 .order-list-row:hover .card-action-btn {
-  background: var(--green-primary);
-  color: #FFFFFF;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
 }
 
 .order-list-row:hover .card-action-btn--amber {
-  background: var(--packing-dot);
-  color: #FFFFFF;
+  background: var(--md-sys-color-warning);
+  color: #ffffff;
 }
 
 .olr-left {
@@ -1022,19 +1163,19 @@ button {
 .olr-customer {
   font-size: 16px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
 }
 
 .olr-meta {
   font-size: 12.5px;
-  color: var(--ink-muted);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .olr-items {
   margin: 0;
   font-size: 13.5px;
-  color: var(--ink-secondary);
-  line-height: 1.45;
+  color: var(--md-sys-color-on-surface-variant);
+  line-height: 1.48;
 }
 
 .olr-right {
@@ -1047,18 +1188,49 @@ button {
 .olr-total {
   font-size: 16px;
   font-weight: 700;
-  color: var(--green-ink);
+  color: var(--md-sys-color-primary);
   white-space: nowrap;
+}
+
+.order-id {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+}
+
+.card-action-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: var(--md-shape-full);
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  transition:
+    background var(--md-dur-fast) var(--md-ease-standard),
+    color var(--md-dur-fast) var(--md-ease-standard);
+}
+
+.card-action-btn--amber {
+  background: var(--md-sys-color-warning-container);
+  color: var(--md-sys-color-on-warning-container);
 }
 
 /* Admin Kelola Menu Rows */
 .manage-menu-row {
-  padding: 16px 22px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--md-sys-color-surface-container-high);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
+  transition: background var(--md-dur-fast) var(--md-ease-standard);
+}
+
+.manage-menu-row:hover {
+  background: var(--md-sys-color-surface-container-low);
 }
 
 .manage-menu-row:last-child {
@@ -1066,11 +1238,11 @@ button {
 }
 
 .manage-menu-row.is-unavailable {
-  background: #FAFBF9;
+  background: var(--md-sys-color-surface-container-low);
 }
 
 .manage-menu-row.is-unavailable .olr-customer {
-  color: var(--ink-muted);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .manage-menu-actions {
@@ -1082,61 +1254,65 @@ button {
 
 .avail-toggle {
   min-height: 36px;
-  min-width: 88px;
-  padding: 0 12px;
-  border-radius: var(--radius-pill);
+  min-width: 96px;
+  padding: 0 14px;
+  border-radius: var(--md-shape-full);
   font-size: 12.5px;
   font-weight: 700;
-  border: 1px solid var(--green-tint-border);
-  background: var(--green-tint);
-  color: var(--green-ink);
-  transition: all var(--dur-fast) var(--ease-out);
+  border: none;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  transition:
+    background var(--md-dur-fast) var(--md-ease-standard),
+    transform 180ms var(--md-ease-expressive);
 }
 
-.avail-toggle:hover {
-  border-color: var(--green-primary);
+.avail-toggle:active {
+  transform: scale(0.95);
 }
 
 .avail-toggle.is-off {
-  border-color: var(--alert-border);
-  background: var(--alert-bg);
-  color: var(--alert-ink);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
 }
 
 .icon-action-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-card);
-  color: var(--ink-secondary);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--md-shape-full);
+  border: none;
+  background: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface-variant);
   display: grid;
   place-items: center;
-  transition: all var(--dur-fast) var(--ease-out);
+  transition:
+    background var(--md-dur-fast) var(--md-ease-standard),
+    color var(--md-dur-fast) var(--md-ease-standard),
+    transform 180ms var(--md-ease-expressive);
 }
 
 .icon-action-btn:hover {
-  border-color: var(--green-primary);
-  color: var(--green-ink);
-  background: var(--green-tint);
+  color: var(--md-sys-color-on-secondary-container);
+  background: var(--md-sys-color-secondary-container);
+}
+
+.icon-action-btn:active {
+  transform: scale(0.92);
 }
 
 .icon-action-btn--danger:hover {
-  border-color: var(--alert-border);
-  color: var(--alert-ink);
-  background: var(--alert-bg);
+  color: var(--md-sys-color-on-error-container);
+  background: var(--md-sys-color-error-container);
 }
 
-/* End Kelola Menu Rows */
-
 /* ==========================================================================
-   REDESIGNED CUSTOMER QUEUE VIEW (/antrean)
+   CUSTOMER QUEUE VIEW (/antrean — M3 Expressive)
    ========================================================================== */
 .queue-page {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 28px 28px 40px;
+  padding: 28px 28px 44px;
 }
 
 .queue-container {
@@ -1144,7 +1320,7 @@ button {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 22px;
 }
 
 .queue-top-bar {
@@ -1157,50 +1333,53 @@ button {
 
 .queue-heading {
   margin: 0;
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 800;
   letter-spacing: -0.025em;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
 }
 
 .queue-lead {
   margin: 4px 0 0;
   font-size: 14px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .track-form {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .track-form input {
   width: 190px;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-card);
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: var(--md-shape-full);
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
+  font-family: var(--font-m3-mono), ui-monospace, monospace;
   font-size: 13.5px;
   text-transform: uppercase;
 }
 
 .track-form input:focus {
   outline: none;
-  border-color: var(--green-primary);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 3px rgba(0, 98, 58, 0.12);
 }
 
-/* Personal Order Status Card */
+/* Personal Order Status Hero Card */
 .tracker-card {
-  background: var(--surface-card);
-  border: 1px solid var(--green-primary);
-  border-radius: var(--radius-lg);
-  padding: 22px 26px;
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 2px solid var(--md-sys-color-primary);
+  border-radius: var(--md-shape-xl);
+  padding: 24px 28px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
+  box-shadow: var(--md-elev-2);
 }
 
 .tracker-head {
@@ -1219,72 +1398,70 @@ button {
 }
 
 .tracker-code {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--green-ink);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--md-sys-color-primary);
 }
 
 .tracker-customer {
   margin: 4px 0 0;
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
 }
 
 .tracker-status-msg {
   margin: 4px 0 0;
   font-size: 13.5px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .tracker-stepper {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 
 .tracker-step {
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
-  background: var(--surface-ground);
-  border: 1px solid var(--border-subtle);
+  padding: 13px 16px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-surface-container);
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 13.5px;
   font-weight: 600;
-  color: var(--ink-muted);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .tracker-step.is-done {
-  background: var(--green-tint);
-  border-color: var(--green-tint-border);
-  color: var(--green-ink);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 .tracker-step.is-current {
-  background: var(--green-primary);
-  border-color: var(--green-primary);
-  color: #FFFFFF;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: var(--md-elev-1);
 }
 
 .step-num {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: rgba(16, 36, 26, 0.08);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--md-shape-full);
+  background: rgba(25, 28, 26, 0.08);
   display: grid;
   place-items: center;
-  font-family: var(--font-plex-mono), monospace;
+  font-family: var(--font-m3-mono), monospace;
   font-size: 12px;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .tracker-step.is-current .step-num {
-  background: rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
 .tracker-items-line {
@@ -1292,26 +1469,27 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
   font-size: 13.5px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
   flex-wrap: wrap;
 }
 
-/* Redesigned Queue Sections */
 .queue-section {
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 22px 24px;
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-xl);
+  padding: 24px 26px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  box-shadow: var(--md-elev-1);
 }
 
 .queue-section--ready {
-  border-color: var(--green-tint-border);
+  background: var(--md-sys-color-surface-container-low);
+  border-color: var(--md-sys-color-outline-variant);
 }
 
 .queue-section-head {
@@ -1323,67 +1501,62 @@ button {
 
 .queue-section-head h2 {
   margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink-primary);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--md-sys-color-on-surface);
 }
 
 .ready-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 14px;
 }
 
 .ready-tile {
-  background: var(--green-tint);
-  border: 1px solid var(--green-tint-border);
-  border-radius: var(--radius-md);
-  padding: 18px 20px;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border-radius: var(--md-shape-lg);
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   gap: 5px;
+  box-shadow: var(--md-elev-1);
 }
 
 .ready-tile.is-mine {
-  background: var(--green-primary);
-  border-color: var(--green-primary);
-  color: #FFFFFF;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: var(--md-elev-2);
 }
 
 .ready-tile-code {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--green-ink);
-}
-
-.ready-tile.is-mine .ready-tile-code,
-.ready-tile.is-mine .ready-tile-name,
-.ready-tile.is-mine .ready-tile-sub {
-  color: #FFFFFF;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .ready-tile-name {
   font-size: 15px;
   font-weight: 700;
-  color: var(--ink-primary);
 }
 
 .ready-tile-sub {
-  font-size: 13px;
-  color: var(--ink-secondary);
+  font-size: 12.5px;
+  opacity: 0.85;
 }
 
 .prep-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(244px, 1fr));
   gap: 12px;
 }
 
 .prep-tile {
-  background: var(--surface-ground);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-lg);
+  padding: 16px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1391,28 +1564,28 @@ button {
 }
 
 .prep-tile.is-mine {
-  background: var(--green-tint);
-  border-color: var(--green-primary);
+  background: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-primary);
 }
 
 .prep-code {
   font-size: 17px;
-  font-weight: 700;
-  color: var(--ink-primary);
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface);
   display: block;
 }
 
 .prep-name {
   font-size: 13.5px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 /* ==========================================================================
-   STAFF LOGIN PAGE (/login)
+   STAFF LOGIN PAGE (/login — M3 Expressive Card)
    ========================================================================== */
 .login-page {
   min-height: 100dvh;
-  background: var(--surface-ground);
+  background: var(--md-sys-color-surface-container-low);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1422,13 +1595,14 @@ button {
 
 .login-card {
   width: min(440px, 100%);
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 32px 30px 28px;
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-xl);
+  padding: 36px 32px 30px;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 24px;
+  box-shadow: var(--md-elev-2);
 }
 
 .login-brand {
@@ -1439,16 +1613,16 @@ button {
 
 .login-brand h1 {
   margin: 0;
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 23px;
+  font-weight: 800;
   letter-spacing: -0.025em;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
 }
 
 .login-brand p {
   margin: 3px 0 0;
   font-size: 13.5px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .login-form {
@@ -1458,11 +1632,10 @@ button {
 }
 
 .login-error {
-  padding: 11px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--alert-bg);
-  border: 1px solid var(--alert-border);
-  color: var(--alert-ink);
+  padding: 12px 16px;
+  border-radius: var(--md-shape-md);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
   font-size: 13px;
   font-weight: 600;
 }
@@ -1470,75 +1643,28 @@ button {
 .login-note {
   margin: 0;
   font-size: 12.5px;
-  color: var(--ink-muted);
+  color: var(--md-sys-color-on-surface-variant);
   text-align: center;
 }
 
-.demo-accounts-box {
-  padding-top: 16px;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.demo-accounts-title {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink-secondary);
-}
-
-.demo-chip-list {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.demo-chip {
-  width: 100%;
-  padding: 10px 13px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-ground);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  text-align: left;
-  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
-}
-
-.demo-chip:hover {
-  border-color: var(--green-primary);
-  background: var(--green-tint);
-}
-
-.demo-chip strong {
-  font-size: 13px;
-  color: var(--ink-primary);
-  display: block;
-}
-
-.demo-chip span {
-  font-size: 12px;
-  color: var(--ink-secondary);
-}
-
 .login-back-link {
-  margin-top: 16px;
+  margin-top: 18px;
+  padding: 10px 20px;
+  border-radius: var(--md-shape-full);
   font-size: 13.5px;
-  font-weight: 600;
-  color: var(--green-ink);
+  font-weight: 700;
+  color: var(--md-sys-color-primary);
   text-decoration: none;
+  transition: background var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .login-back-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 /* ==========================================================================
-   POS STAFF SHELL (/pos)
+   POS STAFF SHELL (/pos — Official M3 Navigation Rail + Tonal Top App Bar)
    ========================================================================== */
 .app-shell {
   display: grid;
@@ -1546,16 +1672,18 @@ button {
   height: 100dvh;
   width: 100%;
   overflow: hidden;
+  background: var(--md-sys-color-surface);
 }
 
 .nav-rail {
-  background: var(--rail-bg);
-  color: var(--rail-ink);
+  background: var(--md-sys-color-surface-container);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 18px 10px 14px;
-  gap: 18px;
+  padding: 16px 8px 14px;
+  gap: 16px;
   user-select: none;
 }
 
@@ -1564,21 +1692,22 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   width: 100%;
-  border-bottom: 1px solid var(--rail-border);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
 }
 
 .brand-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--md-sys-color-on-surface);
 }
 
 .rail-nav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
   flex: 1;
 }
@@ -1586,67 +1715,89 @@ button {
 .rail-item {
   position: relative;
   width: 100%;
-  min-height: 62px;
-  padding: 9px 4px;
-  border-radius: 12px;
+  padding: 4px 0;
   border: none;
   background: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  color: var(--rail-muted);
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  gap: 4px;
+  color: var(--md-sys-color-on-surface-variant);
 }
 
-.rail-item:hover {
-  background: var(--rail-hover);
-  color: #FFFFFF;
+/* Official M3 56×32 Pill Indicator */
+.rail-icon-pill {
+  position: relative;
+  width: 58px;
+  height: 34px;
+  border-radius: var(--md-shape-full);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  transition: background var(--md-dur-fast) var(--md-ease-standard);
+}
+
+.rail-item:hover .rail-icon-pill {
+  background: rgba(0, 98, 58, 0.08);
 }
 
 .rail-item.is-active {
-  background: var(--rail-active);
-  color: #FFFFFF;
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.rail-pill-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-primary-container);
+  z-index: -1;
 }
 
 .rail-label {
   font-size: 11.5px;
   font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.rail-item.is-active .rail-label {
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface);
 }
 
 .rail-badge {
   position: absolute;
-  top: 6px;
-  right: 8px;
-  min-width: 20px;
-  height: 20px;
+  top: -3px;
+  right: 4px;
+  min-width: 19px;
+  height: 19px;
   padding: 0 5px;
-  border-radius: var(--radius-pill);
-  background: #D9F2E2;
-  color: #0B3B23;
-  font-family: var(--font-plex-mono), monospace;
-  font-size: 11px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-family: var(--font-m3-mono), monospace;
+  font-size: 10.5px;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 0 0 2px var(--md-sys-color-surface-container);
 }
 
 .rail-badge--amber {
-  background: #FDE5B8;
-  color: #6B3804;
+  background: var(--md-sys-color-warning);
+  color: #ffffff;
 }
 
 .rail-badge--mint {
-  background: #C5EED5;
-  color: #0B3B23;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
 }
 
 .rail-footer {
   width: 100%;
   padding-top: 10px;
-  border-top: 1px solid var(--rail-border);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1656,27 +1807,27 @@ button {
   width: 100%;
   min-height: 44px;
   padding: 6px 4px;
-  border-radius: 10px;
+  border-radius: var(--md-shape-md);
   border: none;
   background: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  color: var(--rail-muted);
+  gap: 3px;
+  color: var(--md-sys-color-on-surface-variant);
   text-decoration: none;
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition: background var(--md-dur-fast) var(--md-ease-standard), color var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .rail-utility:hover {
-  background: var(--rail-hover);
-  color: #FFFFFF;
+  background: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface);
 }
 
 .rail-utility-label {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 700;
 }
 
 .workspace {
@@ -1688,10 +1839,10 @@ button {
 }
 
 .topbar {
-  height: 64px;
+  height: 66px;
   flex-shrink: 0;
-  background: var(--surface-card);
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--md-sys-color-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
   padding: 0 28px;
   display: flex;
   align-items: center;
@@ -1701,61 +1852,63 @@ button {
 
 .view-title {
   margin: 0;
-  font-size: 21px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 800;
   letter-spacing: -0.025em;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
 }
 
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
 .co-summary-inline {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  padding: 6px 14px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 .co-inline-label {
-  color: var(--ink-muted);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .co-inline-val {
-  color: var(--green-ink);
-  font-weight: 700;
-}
-
-.topbar-divider {
-  width: 1px;
-  height: 18px;
-  background: var(--border-subtle);
+  font-weight: 800;
 }
 
 .staff-pill {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  padding: 6px 14px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-surface-container-high);
 }
 
 .clock-text {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 6px 12px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-surface-container);
 }
 
-/* POS Board (3 Spacious Columns + Done Table) */
+/* POS Toolbars & Filter Chips */
 .board-toolbar {
   padding: 18px 28px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-shrink: 0;
   flex-wrap: wrap;
 }
@@ -1763,7 +1916,7 @@ button {
 .board-toolbar-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -1775,25 +1928,26 @@ button {
 
 .filter-pill {
   min-height: 36px;
-  padding: 0 13px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-card);
+  padding: 0 14px;
+  border-radius: var(--md-shape-xs);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  background: var(--md-sys-color-surface-container-lowest);
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink-secondary);
-  transition: all var(--dur-fast) var(--ease-out);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: all var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .filter-pill:hover {
-  border-color: var(--green-primary);
-  color: var(--green-ink);
+  background: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
 }
 
 .filter-pill.is-active {
-  background: var(--green-tint);
-  border-color: var(--green-primary);
-  color: var(--green-ink);
+  background: var(--md-sys-color-secondary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 700;
 }
 
 .board-toolbar-right {
@@ -1802,257 +1956,15 @@ button {
   gap: 10px;
 }
 
-.kanban-grid {
-  flex: 1;
-  min-height: 0;
-  padding: 6px 28px 24px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(290px, 1fr));
-  gap: 20px;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-.kanban-col {
-  background: var(--surface-subtle);
-  border-radius: var(--radius-md);
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.kanban-col-head {
-  padding: 15px 18px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-shrink: 0;
-}
-
-.col-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.col-title-wrap h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.col-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-
-.col-dot--masuk { background: var(--masuk-dot); }
-.col-dot--packing { background: var(--packing-dot); }
-.col-dot--ready { background: var(--ready-dot); }
-
-.col-count {
-  min-width: 26px;
-  height: 24px;
-  padding: 0 8px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-card);
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--ink-secondary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.kanban-list {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 4px 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.order-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
-}
-
-.order-card:hover {
-  border-color: var(--green-primary);
-  background: #F9FCFA;
-}
-
-.order-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.order-id {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.order-time {
-  font-size: 12.5px;
-  color: var(--ink-muted);
-}
-
-.order-customer {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
-.order-items-preview {
-  list-style: none;
-  margin: 0;
-  padding: 10px 0;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13.5px;
-  color: var(--ink-primary);
-}
-
-.order-items-preview li {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.order-subnote {
-  font-size: 12.5px;
-  color: var(--ink-secondary);
-  line-height: 1.4;
-}
-
-.order-subnote strong {
-  color: var(--packing-ink);
-}
-
-.order-card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.order-total-sm {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--green-ink);
-}
-
-.card-action-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 13px;
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 700;
-  background: var(--green-tint);
-  color: var(--green-ink);
-  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-}
-
-.order-card:hover .card-action-btn {
-  background: var(--green-primary);
-  color: #FFFFFF;
-}
-
-.card-action-btn--amber {
-  background: var(--packing-bg);
-  color: var(--packing-ink);
-}
-
-.order-card:hover .card-action-btn--amber {
-  background: var(--packing-dot);
-  color: #FFFFFF;
-}
-
 .col-empty {
   padding: 36px 16px;
   text-align: center;
-  color: var(--ink-muted);
+  color: var(--md-sys-color-on-surface-variant);
   font-size: 13px;
 }
 
-/* Done Table */
-.done-wrap {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 6px 28px 24px;
-}
-
-.done-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  overflow-x: auto;
-}
-
-.done-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13.5px;
-}
-
-.done-table th {
-  text-align: left;
-  padding: 12px 14px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--ink-secondary);
-  background: var(--surface-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.done-table td {
-  padding: 13px 14px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.done-table tr:last-child td {
-  border-bottom: none;
-}
-
-.done-table tbody tr {
-  cursor: pointer;
-}
-
-.done-table tbody tr:hover {
-  background: #F6FBF8;
-}
-
-.done-table .num {
-  text-align: right;
-  font-family: var(--font-plex-mono), monospace;
-  white-space: nowrap;
-}
-
 /* ==========================================================================
-   SPLIT STATIONS (PACKING & KASIR — GUARANTEED SMOOTH INTERNAL SCROLL)
+   SPLIT STATIONS (PACKING & KASIR — M3 Two-Pane Expressive)
    ========================================================================== */
 .split-station {
   display: grid;
@@ -2063,8 +1975,8 @@ button {
 }
 
 .station-queue {
-  background: var(--surface-card);
-  border-right: 1px solid var(--border-subtle);
+  background: var(--md-sys-color-surface-container-low);
+  border-right: 1px solid var(--md-sys-color-outline-variant);
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -2073,7 +1985,7 @@ button {
 
 .station-queue-head {
   padding: 18px 20px 14px;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2082,17 +1994,18 @@ button {
 
 .station-queue-head h2 {
   margin: 0;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface);
 }
 
 .queue-counter {
   font-size: 12.5px;
-  font-weight: 700;
-  color: var(--green-ink);
-  background: var(--green-tint);
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
+  font-weight: 800;
+  color: var(--md-sys-color-on-primary-container);
+  background: var(--md-sys-color-primary-container);
+  padding: 3px 11px;
+  border-radius: var(--md-shape-full);
 }
 
 .queue-list {
@@ -2102,29 +2015,37 @@ button {
   padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .queue-item {
   width: 100%;
   text-align: left;
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1.5px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-lg);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  transition:
+    border-color var(--md-dur-fast) var(--md-ease-standard),
+    background var(--md-dur-fast) var(--md-ease-standard),
+    transform 180ms var(--md-ease-expressive);
 }
 
 .queue-item:hover {
-  border-color: var(--green-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+.queue-item:active {
+  transform: scale(0.98);
 }
 
 .queue-item.is-selected {
-  background: var(--green-tint);
-  border-color: var(--green-primary);
+  background: var(--md-sys-color-secondary-container);
+  border-color: var(--md-sys-color-primary);
+  box-shadow: var(--md-elev-1);
 }
 
 .queue-item-top {
@@ -2137,7 +2058,7 @@ button {
 .queue-item-name {
   font-size: 15px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
 }
 
 .queue-item-meta {
@@ -2145,11 +2066,11 @@ button {
   align-items: center;
   justify-content: space-between;
   font-size: 12.5px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .station-detail {
-  background: var(--surface-ground);
+  background: var(--md-sys-color-surface);
   padding: 24px 32px;
   overflow: hidden;
   display: flex;
@@ -2158,9 +2079,9 @@ button {
 }
 
 .slip-container {
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-xl);
   max-width: 760px;
   width: 100%;
   max-height: 100%;
@@ -2169,11 +2090,12 @@ button {
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
+  box-shadow: var(--md-elev-1);
 }
 
 .slip-header {
-  padding: 20px 26px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 22px 26px;
+  border-bottom: 1px solid var(--md-sys-color-surface-container-high);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -2190,27 +2112,28 @@ button {
 
 .slip-code {
   margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ink-primary);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--md-sys-color-on-surface);
 }
 
 .slip-customer {
   margin: 6px 0 0;
   font-size: 16px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
 }
 
 .slip-submeta {
   margin-top: 4px;
   font-size: 13px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .slip-progress-area {
-  padding: 15px 26px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 16px 26px;
+  border-bottom: 1px solid var(--md-sys-color-surface-container-high);
+  background: var(--md-sys-color-surface-container-low);
   display: flex;
   align-items: center;
   gap: 18px;
@@ -2220,27 +2143,28 @@ button {
 .slip-progress-text {
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
   white-space: nowrap;
 }
 
 .slip-progress-text.is-complete {
-  color: var(--green-ink);
+  color: var(--md-sys-color-primary);
 }
 
+/* M3 Linear Progress Indicator */
 .progress-track {
   flex: 1;
-  height: 8px;
-  background: var(--surface-subtle);
-  border-radius: var(--radius-pill);
+  height: 10px;
+  background: var(--md-sys-color-secondary-container);
+  border-radius: var(--md-shape-full);
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
-  background: var(--green-primary);
-  border-radius: var(--radius-pill);
-  transition: width var(--dur-med) var(--ease-out);
+  background: var(--md-sys-color-primary);
+  border-radius: var(--md-shape-full);
+  transition: width 320ms var(--md-ease-expressive);
 }
 
 .checklist-rows {
@@ -2253,43 +2177,47 @@ button {
 
 .check-row {
   width: 100%;
-  min-height: 64px;
+  min-height: 66px;
   flex-shrink: 0;
   padding: 14px 26px;
   border: none;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--md-sys-color-surface-container-high);
   display: flex;
   align-items: center;
   gap: 16px;
   text-align: left;
-  background: var(--surface-card);
-  transition: background var(--dur-fast) var(--ease-out);
+  background: var(--md-sys-color-surface-container-lowest);
+  transition: background var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .check-row:hover {
-  background: #F6FBF8;
+  background: var(--md-sys-color-surface-container-low);
 }
 
 .check-row.is-checked {
-  background: var(--green-tint);
+  background: #edf9f1;
 }
 
 .check-box {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
-  border: 2px solid var(--border-strong);
-  background: var(--surface-card);
+  border-radius: 9px;
+  border: 2px solid var(--md-sys-color-outline);
+  background: var(--md-sys-color-surface-container-lowest);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  color: #FFFFFF;
-  transition: all var(--dur-fast) var(--ease-out);
+  color: #ffffff;
+  transition:
+    background var(--md-dur-fast) var(--md-ease-standard),
+    border-color var(--md-dur-fast) var(--md-ease-standard),
+    transform 220ms var(--md-ease-expressive);
 }
 
 .check-row.is-checked .check-box {
-  background: var(--green-primary);
-  border-color: var(--green-primary);
+  background: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  transform: scale(1.06);
 }
 
 .check-content {
@@ -2300,29 +2228,29 @@ button {
 .check-title {
   font-size: 15px;
   font-weight: 700;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
   display: block;
 }
 
 .check-row.is-checked .check-title {
-  color: var(--green-ink);
+  color: var(--md-sys-color-on-primary-container);
 }
 
 .check-sub {
   font-size: 13px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .check-qty {
   font-size: 14px;
-  font-weight: 700;
-  color: var(--green-ink);
+  font-weight: 800;
+  color: var(--md-sys-color-primary);
 }
 
 .slip-footer {
   padding: 18px 26px 20px;
-  border-top: 1px solid var(--border-subtle);
-  background: var(--surface-card);
+  border-top: 1px solid var(--md-sys-color-surface-container-high);
+  background: var(--md-sys-color-surface-container-lowest);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2334,7 +2262,7 @@ button {
 .gate-hint {
   margin: 0;
   font-size: 13px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .slip-footer-actions {
@@ -2364,7 +2292,7 @@ button {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--md-sys-color-surface-container-high);
   font-size: 14px;
 }
 
@@ -2374,7 +2302,7 @@ button {
 
 .bill-total-row {
   padding-top: 14px;
-  border-top: 1px solid var(--border-strong);
+  border-top: 1.5px solid var(--md-sys-color-outline-variant);
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -2383,21 +2311,21 @@ button {
 .bill-total-label {
   font-size: 15px;
   font-weight: 700;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .bill-total-amount {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--green-ink);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--md-sys-color-primary);
 }
 
 .prepaid-banner {
-  padding: 16px 18px;
-  border-radius: var(--radius-md);
-  background: var(--green-tint);
-  border: 1px solid var(--green-tint-border);
-  color: var(--green-ink);
+  padding: 18px 20px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -2409,12 +2337,12 @@ button {
 
 .prepaid-banner span {
   font-size: 13.5px;
-  color: var(--ink-secondary);
+  opacity: 0.9;
 }
 
 .pay-section {
   padding-top: 16px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--md-sys-color-surface-container-high);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -2423,29 +2351,31 @@ button {
 .pay-methods {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-sys-color-surface-container);
 }
 
 .pay-method-btn {
-  min-height: 46px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-card);
+  min-height: 44px;
+  border-radius: var(--md-shape-full);
+  border: none;
+  background: transparent;
   font-size: 14px;
   font-weight: 700;
-  color: var(--ink-secondary);
-  transition: all var(--dur-fast) var(--ease-out);
+  color: var(--md-sys-color-on-surface-variant);
+  transition: all var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .pay-method-btn:hover {
-  border-color: var(--green-primary);
-  color: var(--green-ink);
+  color: var(--md-sys-color-on-surface);
 }
 
 .pay-method-btn.is-selected {
-  background: var(--green-primary);
-  border-color: var(--green-primary);
-  color: #FFFFFF;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  box-shadow: var(--md-elev-1);
 }
 
 .cash-row {
@@ -2462,42 +2392,45 @@ button {
 }
 
 .cash-preset-btn {
-  min-height: 38px;
-  padding: 0 13px;
-  border-radius: var(--radius-sm);
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: var(--md-shape-full);
   border: none;
-  background: var(--surface-subtle);
-  font-family: var(--font-plex-mono), monospace;
+  background: var(--md-sys-color-surface-container-high);
+  font-family: var(--font-m3-mono), monospace;
   font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-primary);
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  transition: background var(--md-dur-fast) var(--md-ease-standard);
 }
 
 .cash-preset-btn:hover {
-  background: var(--green-tint);
-  color: var(--green-ink);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
 }
 
 .cash-change-bar {
-  padding: 13px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--green-tint);
-  color: var(--green-ink);
+  padding: 14px 18px;
+  border-radius: var(--md-shape-md);
+  background: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 14px;
+  font-weight: 600;
 }
 
 .cash-change-bar.is-short {
-  background: var(--alert-bg);
-  color: var(--alert-ink);
+  background: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
 }
 
 .noncash-box {
   padding: 18px;
-  border-radius: var(--radius-md);
-  background: var(--surface-ground);
+  border-radius: var(--md-shape-lg);
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
   display: flex;
   align-items: center;
   gap: 18px;
@@ -2507,45 +2440,49 @@ button {
   width: 92px;
   height: 92px;
   flex-shrink: 0;
-  background: #FFFFFF;
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-md);
   display: grid;
   place-items: center;
-  color: var(--ink-primary);
+  color: var(--md-sys-color-on-surface);
 }
 
 .empty-station {
   margin: auto;
-  max-width: 380px;
+  max-width: 390px;
   text-align: center;
-  padding: 36px 26px;
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  background: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-shape-xl);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  box-shadow: var(--md-elev-1);
 }
 
 .empty-station h3 {
   margin: 0;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 800;
 }
 
 .empty-station p {
   margin: 0;
   font-size: 13.5px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
-/* Modal Backdrop & Dialog Overlay */
+/* ==========================================================================
+   M3 Extra-Large Dialog (28px Radius) & M3 Snackbar
+   ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(14, 38, 25, 0.5);
+  background: var(--md-sys-color-scrim);
+  backdrop-filter: blur(4px);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -2553,16 +2490,16 @@ button {
 }
 
 .modal-card {
-  width: min(460px, 100%);
+  width: min(468px, 100%);
   max-height: calc(100dvh - 40px);
   overflow-y: auto;
-  background: var(--surface-card);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: 0 20px 44px rgba(10, 35, 22, 0.24);
+  background: var(--md-sys-color-surface-container-lowest);
+  border-radius: var(--md-shape-xl);
+  padding: 26px;
+  box-shadow: var(--md-elev-3);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .dialog-head {
@@ -2574,14 +2511,15 @@ button {
 
 .dialog-head h3 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .thermal-preview {
-  background: #FAFBF9;
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-sm);
+  background: var(--md-sys-color-surface-container-low);
+  border: 1px dashed var(--md-sys-color-outline);
+  border-radius: var(--md-shape-md);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -2592,7 +2530,7 @@ button {
 .thermal-head {
   text-align: center;
   padding-bottom: 10px;
-  border-bottom: 1px dashed var(--border-strong);
+  border-bottom: 1px dashed var(--md-sys-color-outline);
 }
 
 .thermal-head strong {
@@ -2602,7 +2540,7 @@ button {
 
 .thermal-head span {
   font-size: 12.5px;
-  color: var(--ink-secondary);
+  color: var(--md-sys-color-on-surface-variant);
 }
 
 .thermal-row {
@@ -2617,7 +2555,7 @@ button {
   gap: 10px;
 }
 
-/* Toast */
+/* M3 Snackbar */
 .toast-region {
   position: fixed;
   right: 24px;
@@ -2627,20 +2565,24 @@ button {
 }
 
 .toast {
-  background: var(--rail-bg);
-  color: #FFFFFF;
-  padding: 12px 18px;
-  border-radius: var(--radius-sm);
+  background: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  padding: 13px 20px;
+  border-radius: var(--md-shape-md);
   font-size: 13.5px;
   font-weight: 600;
-  box-shadow: 0 10px 24px rgba(10, 35, 22, 0.24);
+  box-shadow: var(--md-elev-3);
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
+.toast svg {
+  color: var(--md-sys-color-inverse-primary);
+}
+
 /* ==========================================================================
-   RESPONSIVE: TABLET PORTRAIT & MOBILE
+   RESPONSIVE: TABLET PORTRAIT & MOBILE (Floating Pill Dock + Bouncy Spring)
    ========================================================================== */
 @media (max-width: 1080px) {
   .pos-layout {
@@ -2659,7 +2601,7 @@ button {
 @media (max-width: 860px) {
   .cust-header {
     padding: 0 16px;
-    height: 60px;
+    height: 62px;
   }
 
   .cust-tabs,
@@ -2668,20 +2610,36 @@ button {
     display: none;
   }
 
-  /* 3-Tab Bottom Navigation Bar */
-  .cust-bottom-nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+  /* Floating M3 Expressive Pill Navigation Dock */
+  .cust-bottom-dock {
+    display: flex;
+    justify-content: center;
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 0;
-    height: 66px;
-    z-index: 65;
-    background: var(--rail-bg);
-    border-top: 1px solid var(--rail-border);
-    padding: 6px 10px env(safe-area-inset-bottom, 6px);
-    gap: 6px;
+    bottom: max(14px, env(safe-area-inset-bottom, 14px));
+    padding: 0 16px;
+    z-index: 70;
+    pointer-events: none;
+  }
+
+  .cust-bottom-nav {
+    pointer-events: auto;
+    position: relative;
+    width: min(100%, 376px);
+    height: 64px;
+    padding: 5px;
+    border-radius: var(--md-shape-full);
+    background: rgba(242, 245, 240, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(192, 201, 192, 0.85);
+    box-shadow:
+      0 12px 30px rgba(0, 33, 16, 0.16),
+      0 2px 8px rgba(0, 33, 16, 0.08);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
   }
 
   .cust-bottom-slot {
@@ -2690,92 +2648,115 @@ button {
   }
 
   .cust-bottom-item {
+    position: relative;
     flex: 1;
+    height: 100%;
+    border-radius: var(--md-shape-full);
+    border: none;
+    background: transparent;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    border-radius: 10px;
-    border: none;
-    background: transparent;
+    gap: 2px;
     text-decoration: none;
-    color: var(--rail-muted);
-    font-size: 11.5px;
-    font-weight: 600;
-    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
-  }
-
-  .cust-bottom-item:active {
-    transform: scale(0.96);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    z-index: 1;
+    transition: color 180ms var(--md-ease-standard);
   }
 
   .cust-bottom-item.is-active {
-    background: var(--rail-active);
-    color: #FFFFFF;
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .cust-bottom-pill-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--md-shape-full);
+    background: var(--md-sys-color-primary);
+    box-shadow: 0 4px 12px rgba(0, 98, 58, 0.34);
+    z-index: -1;
   }
 
   .cust-bottom-icon-wrap {
     position: relative;
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .cust-bottom-badge {
     position: absolute;
     top: -6px;
-    right: -11px;
+    right: -12px;
     min-width: 18px;
     height: 18px;
     padding: 0 5px;
-    border-radius: var(--radius-pill);
-    background: #D9F2E2;
-    color: #0B3B23;
-    font-size: 11px;
-    font-weight: 700;
+    border-radius: var(--md-shape-full);
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-size: 10.5px;
+    font-weight: 800;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 0 0 2px #f2f5f0;
   }
 
-  /* Message-Callout Speech Bubble with Centered Sharp Downward Pointer */
-  .price-callout {
+  .cust-bottom-item.is-active .cust-bottom-badge {
+    background: #ffffff;
+    color: var(--md-sys-color-primary);
+    box-shadow: 0 0 0 2px var(--md-sys-color-primary);
+  }
+
+  /* Centered Sharp-Tail Message Callout Price Bubble above Center Pill */
+  .price-callout-anchor {
     position: absolute;
     left: 50%;
     bottom: calc(100% + 14px);
     transform: translateX(-50%);
-    background: var(--green-primary);
-    color: #FFFFFF;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 10px;
-    padding: 7px 14px;
+    z-index: 75;
+    pointer-events: none;
+  }
+
+  .price-callout {
+    pointer-events: auto;
+    position: relative;
+    background: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    border: 1px solid rgba(120, 218, 160, 0.35);
+    border-radius: var(--md-shape-full);
+    padding: 7px 15px;
     white-space: nowrap;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 20px rgba(10, 35, 22, 0.26);
-    z-index: 70;
-    animation: bubblePop 200ms var(--ease-out) both;
+    box-shadow: 0 10px 24px rgba(0, 33, 16, 0.24);
+    cursor: pointer;
   }
 
   .price-callout::after {
     content: "";
     position: absolute;
     left: 50%;
-    top: 100%;
+    top: calc(100% - 1px);
     transform: translateX(-50%);
     width: 0;
     height: 0;
     border-left: 7px solid transparent;
     border-right: 7px solid transparent;
-    border-top: 8px solid var(--green-primary);
+    border-top: 8px solid var(--md-sys-color-inverse-surface);
   }
 
   .price-callout-val {
     font-size: 13px;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: #FFFFFF;
+    color: var(--md-sys-color-inverse-primary);
   }
 
   .cust-layout-responsive {
@@ -2799,11 +2780,11 @@ button {
 
   .cust-layout-responsive .menu-grid {
     overflow: visible;
-    padding-bottom: 120px;
+    padding-bottom: 136px;
   }
 
   .queue-page {
-    padding: 18px 16px 110px;
+    padding: 18px 16px 136px;
   }
 
   .cust-layout-responsive .pos-ticket {
@@ -2815,7 +2796,34 @@ button {
     flex: 1;
     min-height: 0;
     border-left: none;
-    padding-bottom: 66px;
+    padding-bottom: 92px;
+  }
+
+  .search-field {
+    width: 100%;
+  }
+
+  .catalog-toolbar > div:first-child {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .segmented {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+
+  .segmented::-webkit-scrollbar {
+    display: none;
+  }
+
+  .seg-btn {
+    flex-shrink: 0;
+    padding: 0 13px;
+    font-size: 12.5px;
   }
 
   .order-list-row,
@@ -2835,11 +2843,10 @@ button {
   }
 
   .app-shell {
-    grid-template-columns: 74px 1fr;
+    grid-template-columns: 76px 1fr;
   }
 
-  .co-summary-inline,
-  .topbar-divider {
+  .co-summary-inline {
     display: none;
   }
 

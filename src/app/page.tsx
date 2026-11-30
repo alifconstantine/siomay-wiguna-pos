@@ -3,8 +3,10 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { api } from "@convex/_generated/api";
 import { CustomerHeader } from "@/components/CustomerHeader";
+import { useCustomerUi } from "@/components/CustomerUiContext";
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -26,9 +28,18 @@ interface CartLine {
   qty: number;
 }
 
+const M3_SPRING = {
+  type: "spring" as const,
+  stiffness: 460,
+  damping: 27,
+  mass: 0.85,
+};
+
 function CustomerOrderInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { mobileTab, setMobileTab, setCartSummary } = useCustomerUi();
+
   const menuItems = useQuery(api.menu.listMenu);
   const createVerifiedOrder = useMutation(api.orders.createVerifiedWebsiteOrder);
 
@@ -37,18 +48,21 @@ function CustomerOrderInner() {
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartHydrated, setCartHydrated] = useState(false);
   const [customerName, setCustomerName] = useState("");
-  const [fulfillment, setFulfillment] = useState<"Makan di Tempat" | "Ambil di Kedai">("Makan di Tempat");
+  const [fulfillment, setFulfillment] = useState<
+    "Makan di Tempat" | "Ambil di Kedai"
+  >("Makan di Tempat");
   const [sauce, setSauce] = useState<string>(SAUCE_OPTIONS[0]);
   const [note, setNote] = useState("");
-  const [mobileTab, setMobileTab] = useState<"menu" | "pesanan">("menu");
 
   // Payment Mockup Modal state
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
-  const [payMethod, setPayMethod] = useState<"QRIS Website" | "Transfer Website">("QRIS Website");
+  const [payMethod, setPayMethod] = useState<
+    "QRIS Website" | "Transfer Website"
+  >("QRIS Website");
   const [isPaying, setIsPaying] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Restore draft cart from sessionStorage so navigating to /antrean preserves cart
+  // Restore draft cart from sessionStorage
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(CUSTOMER_CART_KEY);
@@ -71,7 +85,7 @@ function CustomerOrderInner() {
     if (searchParams.get("tab") === "pesanan") {
       setMobileTab("pesanan");
     }
-  }, [searchParams]);
+  }, [searchParams, setMobileTab]);
 
   const filteredMenu = useMemo(() => {
     if (!menuItems) return [];
@@ -91,7 +105,9 @@ function CustomerOrderInner() {
     if (!menuItems) return [];
     return cart
       .map((line) => {
-        const item = menuItems.find((m) => m.slug === line.menuSlug && m.available);
+        const item = menuItems.find(
+          (m) => m.slug === line.menuSlug && m.available
+        );
         if (!item) return null;
         return {
           ...item,
@@ -104,6 +120,11 @@ function CustomerOrderInner() {
 
   const totalItems = resolvedCart.reduce((sum, it) => sum + it.qty, 0);
   const totalAmount = resolvedCart.reduce((sum, it) => sum + it.lineTotal, 0);
+
+  // Sync cart totals to persistent floating pill dock
+  useEffect(() => {
+    setCartSummary(totalItems, totalAmount);
+  }, [totalItems, totalAmount, setCartSummary]);
 
   function adjustCart(menuSlug: string, delta: number) {
     setCart((prev) => {
@@ -120,7 +141,9 @@ function CustomerOrderInner() {
     setErrorMsg(null);
     if (resolvedCart.length === 0) return;
     if (!customerName.trim()) {
-      setErrorMsg("Masukkan nama Anda terlebih dahulu agar pesanan tidak tertukar.");
+      setErrorMsg(
+        "Masukkan nama Anda terlebih dahulu agar pesanan tidak tertukar."
+      );
       return;
     }
     setPaymentModalOpen(true);
@@ -142,6 +165,7 @@ function CustomerOrderInner() {
       localStorage.setItem(MY_ORDER_CODE_KEY, res.code);
       sessionStorage.removeItem(CUSTOMER_CART_KEY);
       setCart([]);
+      setCartSummary(0, 0);
       setPaymentModalOpen(false);
       setMobileTab("menu");
       router.push(`/antrean?kode=${encodeURIComponent(res.code)}`);
@@ -158,49 +182,56 @@ function CustomerOrderInner() {
 
   return (
     <div className="cust-shell">
-      <CustomerHeader
-        active="order"
-        mobileTab={mobileTab}
-        cartCount={totalItems}
-        cartTotal={totalAmount}
-        onSelectMenu={() => setMobileTab("menu")}
-        onSelectPesanan={() => setMobileTab("pesanan")}
-      />
+      <CustomerHeader active="order" />
 
       <main className="pos-layout cust-layout-responsive view-enter">
-        {/* Left: Menu Catalog (hidden on mobile when Pesanan tab is selected) */}
+        {/* Left: Menu Catalog */}
         <section
+          key={mobileTab === "menu" ? "catalog-active" : "catalog-bg"}
           className={`pos-catalog ${
-            mobileTab === "pesanan" ? "is-mobile-hidden" : ""
+            mobileTab === "pesanan" ? "is-mobile-hidden" : "view-enter"
           }`}
           aria-label="Katalog Menu Siomay Wiguna"
         >
           <div className="catalog-toolbar">
             <div>
-              <h1 className="view-title" style={{ marginBottom: 8 }}>
+              <h1 className="view-title" style={{ marginBottom: 10 }}>
                 Pesan Siomay Wiguna
               </h1>
-              <div className="segmented" role="tablist" aria-label="Kategori Menu">
-                {(
-                  [
-                    ["semua", "Semua"],
-                    ["paket", "Paketan"],
-                    ["prasmanan", "Prasmanan"],
-                    ["tambahan", "Tambahan"],
-                  ] as const
-                ).map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    role="tab"
-                    aria-selected={category === key}
-                    className={`seg-btn ${category === key ? "is-active" : ""}`}
-                    onClick={() => setCategory(key)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
+              <LayoutGroup id="m3-cust-cat-pills">
+                <div
+                  className="segmented"
+                  role="tablist"
+                  aria-label="Kategori Menu"
+                >
+                  {(
+                    [
+                      ["semua", "Semua"],
+                      ["paket", "Paketan"],
+                      ["prasmanan", "Prasmanan"],
+                      ["tambahan", "Tambahan"],
+                    ] as const
+                  ).map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      role="tab"
+                      aria-selected={category === key}
+                      className={`seg-btn ${category === key ? "is-active" : ""}`}
+                      onClick={() => setCategory(key)}
+                    >
+                      {category === key && (
+                        <motion.span
+                          layoutId="m3-cust-cat-pill"
+                          className="seg-pill-bg"
+                          transition={M3_SPRING}
+                        />
+                      )}
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </LayoutGroup>
             </div>
 
             <div className="search-field">
@@ -209,7 +240,7 @@ function CustomerOrderInner() {
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Cari menu..."
+                placeholder="Cari menu siomay..."
                 aria-label="Cari menu"
               />
             </div>
@@ -236,7 +267,9 @@ function CustomerOrderInner() {
                     <h2 className="menu-name">{item.name}</h2>
                     <p className="menu-desc">{item.desc}</p>
                     <div className="menu-tile-bottom">
-                      <span className="menu-price mono">{formatRp(item.price)}</span>
+                      <span className="menu-price mono">
+                        {formatRp(item.price)}
+                      </span>
                       {qty > 0 ? (
                         <div
                           className="stepper"
@@ -280,8 +313,9 @@ function CustomerOrderInner() {
           </div>
         </section>
 
-        {/* Right: Customer Order Cart (full screen above bottom nav on mobile when Pesanan tab is selected) */}
+        {/* Right: Customer Order Cart */}
         <aside
+          key={mobileTab === "pesanan" ? "ticket-active" : "ticket-bg"}
           className={`pos-ticket ${
             mobileTab === "pesanan" ? "is-mobile-active view-enter" : ""
           }`}
@@ -304,17 +338,25 @@ function CustomerOrderInner() {
           </div>
 
           <div className="ticket-form">
-            <div className="channel-group" role="radiogroup" aria-label="Cara Pengambilan">
+            <div
+              className="channel-group"
+              role="radiogroup"
+              aria-label="Cara Pengambilan"
+            >
               <button
                 type="button"
-                className={`channel-btn ${fulfillment === "Makan di Tempat" ? "is-selected" : ""}`}
+                className={`channel-btn ${
+                  fulfillment === "Makan di Tempat" ? "is-selected" : ""
+                }`}
                 onClick={() => setFulfillment("Makan di Tempat")}
               >
                 Makan di Tempat
               </button>
               <button
                 type="button"
-                className={`channel-btn ${fulfillment === "Ambil di Kedai" ? "is-selected" : ""}`}
+                className={`channel-btn ${
+                  fulfillment === "Ambil di Kedai" ? "is-selected" : ""
+                }`}
                 onClick={() => setFulfillment("Ambil di Kedai")}
               >
                 Bawa Pulang
@@ -373,8 +415,8 @@ function CustomerOrderInner() {
                 {mobileTab === "pesanan" && (
                   <button
                     type="button"
-                    className="btn-secondary-sm"
-                    style={{ marginTop: 8 }}
+                    className="btn-tonal-sm"
+                    style={{ marginTop: 10 }}
                     onClick={() => setMobileTab("menu")}
                   >
                     Pilih Menu
@@ -442,126 +484,167 @@ function CustomerOrderInner() {
         </aside>
       </main>
 
-      {/* Mockup Payment Verification Modal */}
-      {paymentModalOpen && (
-        <div
-          className="modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="payModalTitle"
-          onClick={(e) => {
-            if (e.target === e.currentTarget && !isPaying) {
-              setPaymentModalOpen(false);
-            }
-          }}
-        >
-          <div className="modal-card view-enter">
-            <div className="dialog-head">
-              <h3 id="payModalTitle">Verifikasi Pembayaran</h3>
-              <span className="badge-amber">Simulasi Bayar</span>
-            </div>
-
-            <p style={{ margin: 0, fontSize: 13.5, color: "var(--ink-secondary)" }}>
-              Pesanan atas nama <strong>{customerName.trim()}</strong> akan
-              langsung masuk ke dapur Siomay Wiguna setelah pembayaran
-              terverifikasi.
-            </p>
-
-            <div className="channel-group" role="radiogroup" aria-label="Metode Pembayaran Online">
-              <button
-                type="button"
-                className={`channel-btn ${payMethod === "QRIS Website" ? "is-selected" : ""}`}
-                onClick={() => setPayMethod("QRIS Website")}
-              >
-                QRIS
-              </button>
-              <button
-                type="button"
-                className={`channel-btn ${payMethod === "Transfer Website" ? "is-selected" : ""}`}
-                onClick={() => setPayMethod("Transfer Website")}
-              >
-                Transfer Bank
-              </button>
-            </div>
-
-            {payMethod === "QRIS Website" ? (
-              <div className="noncash-box">
-                <div className="qris-pattern">
-                  <QrCodeIcon />
-                </div>
-                <div>
-                  <strong>QRIS Siomay Wiguna</strong>
-                  <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--ink-secondary)" }}>
-                    Pindai kode QRIS untuk membayar{" "}
-                    <strong className="mono">{formatRp(totalAmount)}</strong>.
-                  </p>
-                </div>
+      {/* M3 Expressive Payment Verification Dialog */}
+      <AnimatePresence>
+        {paymentModalOpen && (
+          <motion.div
+            className="modal-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="payModalTitle"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget && !isPaying) {
+                setPaymentModalOpen(false);
+              }
+            }}
+          >
+            <motion.div
+              className="modal-card"
+              initial={{ opacity: 0, scale: 0.92, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              transition={M3_SPRING}
+            >
+              <div className="dialog-head">
+                <h3 id="payModalTitle">Verifikasi Pembayaran</h3>
+                <span className="badge-amber">Simulasi Bayar</span>
               </div>
-            ) : (
-              <div className="noncash-box">
-                <div>
-                  <strong>Virtual Account Bank BJB / BCA</strong>
-                  <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--ink-secondary)" }}>
-                    a.n. Wiguna Igi • No. VA{" "}
-                    <strong className="mono">8801 0812 4490</strong>
-                    <br />
-                    Nominal tepat:{" "}
-                    <strong className="mono">{formatRp(totalAmount)}</strong>
-                  </p>
-                </div>
-              </div>
-            )}
 
-            <div className="thermal-preview">
-              {resolvedCart.map((it) => (
-                <div key={it.slug} className="thermal-row">
-                  <span>
-                    {it.qty}× {it.name}
-                  </span>
-                  <span className="mono">{formatRp(it.lineTotal)}</span>
-                </div>
-              ))}
-              <div
-                className="thermal-row"
+              <p
                 style={{
-                  borderTop: "1px dashed var(--border-strong)",
-                  paddingTop: 8,
-                  marginTop: 4,
+                  margin: 0,
+                  fontSize: 13.5,
+                  color: "var(--md-sys-color-on-surface-variant)",
                 }}
               >
-                <strong>Total Pembayaran</strong>
-                <strong className="mono" style={{ color: "var(--green-ink)" }}>
-                  {formatRp(totalAmount)}
-                </strong>
+                Pesanan atas nama <strong>{customerName.trim()}</strong> akan
+                langsung masuk ke dapur Siomay Wiguna setelah pembayaran
+                terverifikasi.
+              </p>
+
+              <div
+                className="channel-group"
+                role="radiogroup"
+                aria-label="Metode Pembayaran Online"
+              >
+                <button
+                  type="button"
+                  className={`channel-btn ${
+                    payMethod === "QRIS Website" ? "is-selected" : ""
+                  }`}
+                  onClick={() => setPayMethod("QRIS Website")}
+                >
+                  QRIS
+                </button>
+                <button
+                  type="button"
+                  className={`channel-btn ${
+                    payMethod === "Transfer Website" ? "is-selected" : ""
+                  }`}
+                  onClick={() => setPayMethod("Transfer Website")}
+                >
+                  Transfer Bank
+                </button>
               </div>
-            </div>
 
-            {errorMsg && <div className="login-error">{errorMsg}</div>}
+              {payMethod === "QRIS Website" ? (
+                <div className="noncash-box">
+                  <div className="qris-pattern">
+                    <QrCodeIcon />
+                  </div>
+                  <div>
+                    <strong>QRIS Siomay Wiguna</strong>
+                    <p
+                      style={{
+                        margin: "4px 0 0",
+                        fontSize: 13,
+                        color: "var(--md-sys-color-on-surface-variant)",
+                      }}
+                    >
+                      Pindai kode QRIS untuk membayar{" "}
+                      <strong className="mono">{formatRp(totalAmount)}</strong>.
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <div className="noncash-box">
+                  <div>
+                    <strong>Virtual Account Bank BJB / BCA</strong>
+                    <p
+                      style={{
+                        margin: "4px 0 0",
+                        fontSize: 13,
+                        color: "var(--md-sys-color-on-surface-variant)",
+                      }}
+                    >
+                      a.n. Wiguna Igi • No. VA{" "}
+                      <strong className="mono">8801 0812 4490</strong>
+                      <br />
+                      Nominal tepat:{" "}
+                      <strong className="mono">{formatRp(totalAmount)}</strong>
+                    </p>
+                  </div>
+                </div>
+              )}
 
-            <div className="dialog-actions">
-              <button
-                type="button"
-                className="btn-secondary-sm"
-                disabled={isPaying}
-                onClick={() => setPaymentModalOpen(false)}
-              >
-                Batal
-              </button>
-              <button
-                type="button"
-                className="btn-primary-sm"
-                disabled={isPaying}
-                onClick={handleConfirmMockupPayment}
-              >
-                <CheckIcon />
-                <span>
-                  {isPaying ? "Memverifikasi..." : "Simulasi Sudah Bayar"}
-                </span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="thermal-preview">
+                {resolvedCart.map((it) => (
+                  <div key={it.slug} className="thermal-row">
+                    <span>
+                      {it.qty}× {it.name}
+                    </span>
+                    <span className="mono">{formatRp(it.lineTotal)}</span>
+                  </div>
+                ))}
+                <div
+                  className="thermal-row"
+                  style={{
+                    borderTop: "1px dashed var(--md-sys-color-outline)",
+                    paddingTop: 8,
+                    marginTop: 4,
+                  }}
+                >
+                  <strong>Total Pembayaran</strong>
+                  <strong
+                    className="mono"
+                    style={{ color: "var(--md-sys-color-primary)" }}
+                  >
+                    {formatRp(totalAmount)}
+                  </strong>
+                </div>
+              </div>
+
+              {errorMsg && <div className="login-error">{errorMsg}</div>}
+
+              <div className="dialog-actions">
+                <button
+                  type="button"
+                  className="btn-secondary-sm"
+                  disabled={isPaying}
+                  onClick={() => setPaymentModalOpen(false)}
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  className="btn-primary-sm"
+                  disabled={isPaying}
+                  onClick={handleConfirmMockupPayment}
+                >
+                  <CheckIcon />
+                  <span>
+                    {isPaying ? "Memverifikasi..." : "Simulasi Sudah Bayar"}
+                  </span>
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

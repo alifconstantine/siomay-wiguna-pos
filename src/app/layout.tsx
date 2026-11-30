@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Roboto_Mono } from "next/font/google";
 import { ConvexClientProvider } from "@/components/ConvexClientProvider";
 import "./globals.css";
 
-const plexSans = IBM_Plex_Sans({
-  variable: "--font-plex-sans",
+const jakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-m3-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
+const robotoMono = Roboto_Mono({
+  variable: "--font-m3-mono",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
 });
@@ -19,7 +19,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0E3A24",
+  themeColor: "#F2F4EF",
 };
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${plexSans.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${jakartaSans.variable} ${robotoMono.variable} h-full antialiased`}
     >
       <body className="h-full">
         <ConvexClientProvider>{children}</ConvexClientProvider>

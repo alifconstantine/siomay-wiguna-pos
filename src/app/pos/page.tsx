@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
+import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { api } from "@convex/_generated/api";
 import type { Id } from "@convex/_generated/dataModel";
 import {
@@ -53,6 +54,13 @@ const VIEW_TITLES: Record<PosView, string> = {
   packing: "Ceklis Packing",
   cashier: "Kasir & Serah Terima",
   manage_menu: "Kelola Menu Kedai",
+};
+
+const M3_BOUNCY = {
+  type: "spring" as const,
+  stiffness: 460,
+  damping: 26,
+  mass: 0.85,
 };
 
 export default function PosPage() {
@@ -425,7 +433,7 @@ export default function PosPage() {
 
   return (
     <div className="app-shell">
-      {/* Left Navigation Rail */}
+      {/* Left M3 Navigation Rail with Bouncy Pill Indicator */}
       <aside className="nav-rail" aria-label="Navigasi POS Staf">
         <div className="brand-mark">
           <div className="brand-emblem">
@@ -434,79 +442,131 @@ export default function PosPage() {
           <span className="brand-name">Wiguna</span>
         </div>
 
-        <nav className="rail-nav" role="tablist" aria-label="Stasiun Kerja">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeView === "pos"}
-            className={`rail-item ${activeView === "pos" ? "is-active" : ""}`}
-            onClick={() => setActiveView("pos")}
-          >
-            <MenuGridIcon />
-            <span className="rail-label">Menu</span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeView === "orders"}
-            className={`rail-item ${activeView === "orders" ? "is-active" : ""}`}
-            onClick={() => setActiveView("orders")}
-          >
-            <BoardIcon />
-            <span className="rail-label">Pesanan</span>
-            {masukOrders.length + packingOrders.length + readyOrders.length > 0 && (
-              <span className="rail-badge">
-                {masukOrders.length + packingOrders.length + readyOrders.length}
-              </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeView === "packing"}
-            className={`rail-item ${activeView === "packing" ? "is-active" : ""}`}
-            onClick={() => setActiveView("packing")}
-          >
-            <PackingIcon />
-            <span className="rail-label">Packing</span>
-            {packingQueue.length > 0 && (
-              <span className="rail-badge rail-badge--amber">
-                {packingQueue.length}
-              </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeView === "cashier"}
-            className={`rail-item ${activeView === "cashier" ? "is-active" : ""}`}
-            onClick={() => setActiveView("cashier")}
-          >
-            <CashierIcon />
-            <span className="rail-label">Kasir</span>
-            {readyOrders.length > 0 && (
-              <span className="rail-badge rail-badge--mint">
-                {readyOrders.length}
-              </span>
-            )}
-          </button>
-
-          {session.role === "admin" && (
-            <button
+        <LayoutGroup id="m3-pos-nav-rail">
+          <nav className="rail-nav" role="tablist" aria-label="Stasiun Kerja">
+            <motion.button
               type="button"
               role="tab"
-              aria-selected={activeView === "manage_menu"}
-              className={`rail-item ${activeView === "manage_menu" ? "is-active" : ""}`}
-              onClick={() => setActiveView("manage_menu")}
+              whileTap={{ scale: 0.94 }}
+              aria-selected={activeView === "pos"}
+              className={`rail-item ${activeView === "pos" ? "is-active" : ""}`}
+              onClick={() => setActiveView("pos")}
             >
-              <ManageMenuIcon />
-              <span className="rail-label">Kelola</span>
-            </button>
-          )}
-        </nav>
+              <span className="rail-icon-pill">
+                {activeView === "pos" && (
+                  <motion.span
+                    layoutId="m3-pos-rail-pill"
+                    className="rail-pill-bg"
+                    transition={M3_BOUNCY}
+                  />
+                )}
+                <MenuGridIcon filled={activeView === "pos"} />
+              </span>
+              <span className="rail-label">Menu</span>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              role="tab"
+              whileTap={{ scale: 0.94 }}
+              aria-selected={activeView === "orders"}
+              className={`rail-item ${activeView === "orders" ? "is-active" : ""}`}
+              onClick={() => setActiveView("orders")}
+            >
+              <span className="rail-icon-pill">
+                {activeView === "orders" && (
+                  <motion.span
+                    layoutId="m3-pos-rail-pill"
+                    className="rail-pill-bg"
+                    transition={M3_BOUNCY}
+                  />
+                )}
+                <BoardIcon filled={activeView === "orders"} />
+                {masukOrders.length + packingOrders.length + readyOrders.length > 0 && (
+                  <span className="rail-badge">
+                    {masukOrders.length + packingOrders.length + readyOrders.length}
+                  </span>
+                )}
+              </span>
+              <span className="rail-label">Pesanan</span>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              role="tab"
+              whileTap={{ scale: 0.94 }}
+              aria-selected={activeView === "packing"}
+              className={`rail-item ${activeView === "packing" ? "is-active" : ""}`}
+              onClick={() => setActiveView("packing")}
+            >
+              <span className="rail-icon-pill">
+                {activeView === "packing" && (
+                  <motion.span
+                    layoutId="m3-pos-rail-pill"
+                    className="rail-pill-bg"
+                    transition={M3_BOUNCY}
+                  />
+                )}
+                <PackingIcon filled={activeView === "packing"} />
+                {packingQueue.length > 0 && (
+                  <span className="rail-badge rail-badge--amber">
+                    {packingQueue.length}
+                  </span>
+                )}
+              </span>
+              <span className="rail-label">Packing</span>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              role="tab"
+              whileTap={{ scale: 0.94 }}
+              aria-selected={activeView === "cashier"}
+              className={`rail-item ${activeView === "cashier" ? "is-active" : ""}`}
+              onClick={() => setActiveView("cashier")}
+            >
+              <span className="rail-icon-pill">
+                {activeView === "cashier" && (
+                  <motion.span
+                    layoutId="m3-pos-rail-pill"
+                    className="rail-pill-bg"
+                    transition={M3_BOUNCY}
+                  />
+                )}
+                <CashierIcon filled={activeView === "cashier"} />
+                {readyOrders.length > 0 && (
+                  <span className="rail-badge rail-badge--mint">
+                    {readyOrders.length}
+                  </span>
+                )}
+              </span>
+              <span className="rail-label">Kasir</span>
+            </motion.button>
+
+            {session.role === "admin" && (
+              <motion.button
+                type="button"
+                role="tab"
+                whileTap={{ scale: 0.94 }}
+                aria-selected={activeView === "manage_menu"}
+                className={`rail-item ${activeView === "manage_menu" ? "is-active" : ""}`}
+                onClick={() => setActiveView("manage_menu")}
+              >
+                <span className="rail-icon-pill">
+                  {activeView === "manage_menu" && (
+                    <motion.span
+                      layoutId="m3-pos-rail-pill"
+                      className="rail-pill-bg"
+                      transition={M3_BOUNCY}
+                    />
+                  )}
+                  <ManageMenuIcon filled={activeView === "manage_menu"} />
+                </span>
+                <span className="rail-label">Kelola</span>
+              </motion.button>
+            )}
+          </nav>
+        </LayoutGroup>
 
         <div className="rail-footer">
           <Link
@@ -552,9 +612,7 @@ export default function PosPage() {
                 {coDonePortions} / {coTarget} porsi
               </strong>
             </div>
-            <span className="topbar-divider" aria-hidden="true" />
             <span className="staff-pill">{session.name}</span>
-            <span className="topbar-divider" aria-hidden="true" />
             <span className="clock-text mono">{clock}</span>
           </div>
         </header>
@@ -564,27 +622,36 @@ export default function PosPage() {
           <main className="pos-layout view-enter">
             <section className="pos-catalog" aria-label="Katalog Menu">
               <div className="catalog-toolbar">
-                <div className="segmented" role="tablist" aria-label="Kategori Menu">
-                  {(
-                    [
-                      ["semua", "Semua"],
-                      ["paket", "Paketan"],
-                      ["prasmanan", "Prasmanan"],
-                      ["tambahan", "Tambahan"],
-                    ] as const
-                  ).map(([key, label]) => (
-                    <button
-                      key={key}
-                      type="button"
-                      role="tab"
-                      aria-selected={menuCat === key}
-                      className={`seg-btn ${menuCat === key ? "is-active" : ""}`}
-                      onClick={() => setMenuCat(key)}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
+                <LayoutGroup id="m3-pos-menu-cat">
+                  <div className="segmented" role="tablist" aria-label="Kategori Menu">
+                    {(
+                      [
+                        ["semua", "Semua"],
+                        ["paket", "Paketan"],
+                        ["prasmanan", "Prasmanan"],
+                        ["tambahan", "Tambahan"],
+                      ] as const
+                    ).map(([key, label]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        role="tab"
+                        aria-selected={menuCat === key}
+                        className={`seg-btn ${menuCat === key ? "is-active" : ""}`}
+                        onClick={() => setMenuCat(key)}
+                      >
+                        {menuCat === key && (
+                          <motion.span
+                            layoutId="m3-pos-menu-cat-pill"
+                            className="seg-pill-bg"
+                            transition={M3_BOUNCY}
+                          />
+                        )}
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </LayoutGroup>
                 <div className="search-field">
                   <SearchIcon />
                   <input
@@ -850,28 +917,37 @@ export default function PosPage() {
           <main className="view-enter" style={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0, overflow: "hidden" }}>
             <div className="board-toolbar">
               <div className="board-toolbar-left">
-                <div className="segmented" role="tablist" aria-label="Filter Status Pesanan">
-                  {(
-                    [
-                      ["AKTIF", `Aktif (${filteredOrders.filter((o) => o.status !== "selesai").length})`],
-                      ["masuk", `Masuk (${filteredOrders.filter((o) => o.status === "masuk").length})`],
-                      ["packing", `Dipacking (${filteredOrders.filter((o) => o.status === "packing").length})`],
-                      ["siap_bayar", `Siap Bayar (${filteredOrders.filter((o) => o.status === "siap_bayar").length})`],
-                      ["selesai", `Selesai (${filteredOrders.filter((o) => o.status === "selesai").length})`],
-                    ] as const
-                  ).map(([val, label]) => (
-                    <button
-                      key={val}
-                      type="button"
-                      role="tab"
-                      aria-selected={statusFilter === val}
-                      className={`seg-btn ${statusFilter === val ? "is-active" : ""}`}
-                      onClick={() => setStatusFilter(val)}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
+                <LayoutGroup id="m3-pos-order-status">
+                  <div className="segmented" role="tablist" aria-label="Filter Status Pesanan">
+                    {(
+                      [
+                        ["AKTIF", `Aktif (${filteredOrders.filter((o) => o.status !== "selesai").length})`],
+                        ["masuk", `Masuk (${filteredOrders.filter((o) => o.status === "masuk").length})`],
+                        ["packing", `Dipacking (${filteredOrders.filter((o) => o.status === "packing").length})`],
+                        ["siap_bayar", `Siap Bayar (${filteredOrders.filter((o) => o.status === "siap_bayar").length})`],
+                        ["selesai", `Selesai (${filteredOrders.filter((o) => o.status === "selesai").length})`],
+                      ] as const
+                    ).map(([val, label]) => (
+                      <button
+                        key={val}
+                        type="button"
+                        role="tab"
+                        aria-selected={statusFilter === val}
+                        className={`seg-btn ${statusFilter === val ? "is-active" : ""}`}
+                        onClick={() => setStatusFilter(val)}
+                      >
+                        {statusFilter === val && (
+                          <motion.span
+                            layoutId="m3-pos-order-status-pill"
+                            className="seg-pill-bg"
+                            transition={M3_BOUNCY}
+                          />
+                        )}
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </LayoutGroup>
 
                 <div className="filter-pills" role="group" aria-label="Filter Sumber">
                   {(
@@ -1570,27 +1646,36 @@ export default function PosPage() {
           >
             <div className="board-toolbar">
               <div className="board-toolbar-left">
-                <div className="segmented" role="tablist" aria-label="Filter Kategori Kelola Menu">
-                  {(
-                    [
-                      ["semua", "Semua"],
-                      ["paket", "Paketan"],
-                      ["prasmanan", "Prasmanan"],
-                      ["tambahan", "Tambahan"],
-                    ] as const
-                  ).map(([val, label]) => (
-                    <button
-                      key={val}
-                      type="button"
-                      role="tab"
-                      aria-selected={manageCat === val}
-                      className={`seg-btn ${manageCat === val ? "is-active" : ""}`}
-                      onClick={() => setManageCat(val)}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
+                <LayoutGroup id="m3-pos-manage-cat">
+                  <div className="segmented" role="tablist" aria-label="Filter Kategori Kelola Menu">
+                    {(
+                      [
+                        ["semua", "Semua"],
+                        ["paket", "Paketan"],
+                        ["prasmanan", "Prasmanan"],
+                        ["tambahan", "Tambahan"],
+                      ] as const
+                    ).map(([val, label]) => (
+                      <button
+                        key={val}
+                        type="button"
+                        role="tab"
+                        aria-selected={manageCat === val}
+                        className={`seg-btn ${manageCat === val ? "is-active" : ""}`}
+                        onClick={() => setManageCat(val)}
+                      >
+                        {manageCat === val && (
+                          <motion.span
+                            layoutId="m3-pos-manage-cat-pill"
+                            className="seg-pill-bg"
+                            transition={M3_BOUNCY}
+                          />
+                        )}
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </LayoutGroup>
               </div>
 
               <div className="board-toolbar-right">
@@ -2108,15 +2193,24 @@ export default function PosPage() {
         </div>
       )}
 
-      {/* Toast */}
-      {toast && (
-        <div className="toast-region" aria-live="polite">
-          <div className="toast">
-            <CheckIcon />
-            <span>{toast}</span>
-          </div>
-        </div>
-      )}
+      {/* M3 Snackbar Toast */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            className="toast-region"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.95 }}
+            transition={M3_BOUNCY}
+          >
+            <div className="toast">
+              <CheckIcon />
+              <span>{toast}</span>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

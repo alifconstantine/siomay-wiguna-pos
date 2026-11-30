@@ -1,8 +1,10 @@
 "use client";
 
 import { ConvexProvider, ConvexReactClient, useMutation } from "convex/react";
+import { MotionConfig } from "motion/react";
 import { useEffect, useRef } from "react";
 import { api } from "@convex/_generated/api";
+import { CustomerUiProvider } from "@/components/CustomerUiContext";
 
 const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL!;
 const convex = new ConvexReactClient(convexUrl);
@@ -22,11 +24,17 @@ function AutoSeeder() {
   return null;
 }
 
-export function ConvexClientProvider({ children }: { children: React.ReactNode }) {
+export function ConvexClientProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <ConvexProvider client={convex}>
-      <AutoSeeder />
-      {children}
+      <MotionConfig reducedMotion="user">
+        <AutoSeeder />
+        <CustomerUiProvider>{children}</CustomerUiProvider>
+      </MotionConfig>
     </ConvexProvider>
   );
 }
