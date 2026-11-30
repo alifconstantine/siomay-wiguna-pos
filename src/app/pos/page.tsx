@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery } from "convex/react";
@@ -175,6 +175,7 @@ export default function PosPage() {
   const [formMenuPreviewUrl, setFormMenuPreviewUrl] = useState<string | null>(null);
   const [formMenuClearedImage, setFormMenuClearedImage] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const photoInputRef = useRef<HTMLInputElement>(null);
   const [formMenuAvail, setFormMenuAvail] = useState(true);
   const [savingMenu, setSavingMenu] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{ id: Id<"menuItems">; name: string } | null>(null);
@@ -2177,7 +2178,7 @@ export default function PosPage() {
               </div>
 
               <div className="field">
-                <label>Foto Menu (Upload atau URL)</label>
+                <label>Foto Menu</label>
                 <div className="photo-upload-row">
                   {formMenuPreviewUrl ? (
                     <img
@@ -2195,27 +2196,35 @@ export default function PosPage() {
                   )}
                   <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1, minWidth: 0 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                      <label
+                      <input
+                        ref={photoInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={(ev) => {
+                          setFormMenuClearedImage(false);
+                          void handleUploadMenuPhoto(ev);
+                        }}
+                        style={{ display: "none" }}
+                        disabled={uploadingPhoto}
+                      />
+                      <button
+                        type="button"
                         className="btn-tonal-sm"
-                        style={{ cursor: "pointer", minHeight: 34, fontSize: 12.5 }}
+                        style={{ minHeight: 36, fontSize: 13 }}
+                        disabled={uploadingPhoto}
+                        onClick={() => photoInputRef.current?.click()}
                       >
-                        {uploadingPhoto ? "Mengunggah..." : "Upload Foto"}
-                        <input
-                          type="file"
-                          accept="image/*"
-                          onChange={(ev) => {
-                            setFormMenuClearedImage(false);
-                            void handleUploadMenuPhoto(ev);
-                          }}
-                          style={{ display: "none" }}
-                          disabled={uploadingPhoto}
-                        />
-                      </label>
+                        {uploadingPhoto
+                          ? "Mengunggah..."
+                          : formMenuPreviewUrl
+                          ? "Ganti Foto"
+                          : "Upload Foto"}
+                      </button>
                       {formMenuPreviewUrl && (
                         <button
                           type="button"
                           className="btn-ghost-sm"
-                          style={{ minHeight: 34, color: "var(--md-sys-color-error)" }}
+                          style={{ minHeight: 36, color: "var(--md-sys-color-error)" }}
                           onClick={() => {
                             setFormMenuImageUrl("");
                             setFormMenuStorageId(null);
@@ -2227,18 +2236,9 @@ export default function PosPage() {
                         </button>
                       )}
                     </div>
-                    <input
-                      type="text"
-                      value={formMenuImageUrl}
-                      onChange={(e) => {
-                        setFormMenuImageUrl(e.target.value);
-                        setFormMenuStorageId(null);
-                        setFormMenuClearedImage(false);
-                        setFormMenuPreviewUrl(e.target.value.trim() || null);
-                      }}
-                      placeholder="/images/menu/pkt-4.jpg atau https://..."
-                      aria-label="URL foto menu"
-                    />
+                    <span style={{ fontSize: 12, color: "var(--md-sys-color-on-surface-variant)" }}>
+                      Format JPG, PNG, atau WebP. Foto disimpan langsung di database.
+                    </span>
                   </div>
                 </div>
               </div>

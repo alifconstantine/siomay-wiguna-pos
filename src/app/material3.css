@@ -512,7 +512,7 @@ button {
   min-width: 0;
 }
 
-.field label {
+.field > label {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.015em;
