@@ -29,8 +29,10 @@ import {
   OrderListSkeleton,
   PosShellSkeleton,
 } from "@/components/Skeletons";
+import { M3Select } from "@/components/M3Select";
 import {
   formatRp,
+  FULFILLMENT_OPTIONS,
   getChannelLabel,
   getChecklistStats,
   getCurrentWibTime,
@@ -41,7 +43,14 @@ import {
 } from "@/lib/format";
 
 type PosView = "pos" | "orders" | "packing" | "cashier" | "manage_menu";
-type CategoryFilter = "semua" | "paket" | "prasmanan" | "tambahan";
+
+const SAUCE_SELECT_OPTIONS = SAUCE_OPTIONS.map((s) => ({ value: s, label: s }));
+const SLOT_SELECT_OPTIONS = PICKUP_SLOTS.map((s) => ({ value: s, label: s }));
+const FULFILL_SELECT_OPTIONS = FULFILLMENT_OPTIONS.map((s) => ({ value: s, label: s }));
+const AVAIL_SELECT_OPTIONS = [
+  { value: "true", label: "Tersedia" },
+  { value: "false", label: "Habis (Disembunyikan)" },
+];
 
 interface CartLine {
   menuSlug: string;
@@ -90,6 +99,7 @@ export default function PosPage() {
 
   // Convex Live Data
   const menuItems = useQuery(api.menu.listMenu);
+  const categories = useQuery(api.menu.listCategories);
   const orders = useQuery(api.orders.listOrders);
   const config = useQuery(api.orders.getConfig);
 
@@ -105,6 +115,9 @@ export default function PosPage() {
   const updateMenuMut = useMutation(api.menu.updateMenuItem);
   const toggleMenuMut = useMutation(api.menu.toggleMenuAvailability);
   const deleteMenuMut = useMutation(api.menu.deleteMenuItem);
+  const createCategoryMut = useMutation(api.menu.createCategory);
+  const deleteCategoryMut = useMutation(api.menu.deleteCategory);
+  const generateUploadUrlMut = useMutation(api.menu.generateUploadUrl);
   const resetDemoMut = useMutation(api.seed.resetDemoData);
   const logoutMut = useMutation(api.auth.logoutStaff);
 
@@ -114,14 +127,16 @@ export default function PosPage() {
   const [toast, setToast] = useState<string | null>(null);
 
   // Menu POS State
-  const [menuCat, setMenuCat] = useState<CategoryFilter>("semua");
+  const [menuCat, setMenuCat] = useState<string>("semua");
   const [menuSearch, setMenuSearch] = useState("");
   const [draftChannel, setDraftChannel] = useState<"DI" | "WEB">("DI");
   const [customerName, setCustomerName] = useState("");
   const [sauce, setSauce] = useState<string>(SAUCE_OPTIONS[0]);
   const [showExtra, setShowExtra] = useState(false);
   const [pickupSlot, setPickupSlot] = useState<string>(PICKUP_SLOTS[0]);
-  const [fulfillment, setFulfillment] = useState("Makan di Tempat");
+  const [fulfillment, setFulfillment] = useState<string>("Makan di Tempat");
+  const [deliveryAddress, setDeliveryAddress] = useState("");
+  const [deliveryPhone, setDeliveryPhone] = useState("");
   const [orderNote, setOrderNote] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [submittingOrder, setSubmittingOrder] = useState(false);
@@ -143,20 +158,48 @@ export default function PosPage() {
   const [labelOrderId, setLabelOrderId] = useState<Id<"orders"> | null>(null);
   const [receiptOrderId, setReceiptOrderId] = useState<Id<"orders"> | null>(null);
 
-  // Admin Menu Management State
-  const [manageCat, setManageCat] = useState<CategoryFilter>("semua");
+  // Admin Menu & Category Management State
+  const [manageCat, setManageCat] = useState<string>("semua");
   const [manageSearch, setManageSearch] = useState("");
+  const [newCatName, setNewCatName] = useState("");
+  const [addingCat, setAddingCat] = useState(false);
   const [menuModalOpen, setMenuModalOpen] = useState(false);
   const [editingMenuId, setEditingMenuId] = useState<Id<"menuItems"> | null>(null);
   const [formMenuName, setFormMenuName] = useState("");
-  const [formMenuCat, setFormMenuCat] = useState<"paket" | "prasmanan" | "tambahan">("paket");
+  const [formMenuCat, setFormMenuCat] = useState<string>("paket");
   const [formMenuPrice, setFormMenuPrice] = useState("15000");
   const [formMenuPortions, setFormMenuPortions] = useState("1");
   const [formMenuDesc, setFormMenuDesc] = useState("");
+  const [formMenuImageUrl, setFormMenuImageUrl] = useState("");
+  const [formMenuStorageId, setFormMenuStorageId] = useState<Id<"_storage"> | null>(null);
+  const [formMenuPreviewUrl, setFormMenuPreviewUrl] = useState<string | null>(null);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [formMenuAvail, setFormMenuAvail] = useState(true);
   const [savingMenu, setSavingMenu] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<{ id: Id<"menuItems">; name: string } | null>(null);
   const [resetModalOpen, setResetModalOpen] = useState(false);
+
+  const dynamicCategories = useMemo(
+    () =>
+      categories && categories.length > 0
+        ? categories
+        : [
+            { _id: "paket" as Id<"menuCategories">, slug: "paket", name: "Paketan", sortOrder: 1 },
+            { _id: "prasmanan" as Id<"menuCategories">, slug: "prasmanan", name: "Prasmanan", sortOrder: 2 },
+            { _id: "tambahan" as Id<"menuCategories">, slug: "tambahan", name: "Tambahan", sortOrder: 3 },
+          ],
+    [categories]
+  );
+
+  const categoryNameMap = useMemo(
+    () => new Map(dynamicCategories.map((c) => [c.slug, c.name])),
+    [dynamicCategories]
+  );
+
+  const categorySelectOptions = useMemo(
+    () => dynamicCategories.map((c) => ({ value: c.slug, label: c.name })),
+    [dynamicCategories]
+  );
 
   useEffect(() => {
     setClock(getCurrentWibTime());
@@ -275,12 +318,18 @@ export default function PosPage() {
         customer: customerName.trim(),
         pickupSlot,
         fulfillment,
+        deliveryAddress:
+          fulfillment === "Delivery Order" ? deliveryAddress.trim() : undefined,
+        deliveryPhone:
+          fulfillment === "Delivery Order" ? deliveryPhone.trim() : undefined,
         sauce,
         note: orderNote.trim(),
         items: cart,
       });
       setCart([]);
       setCustomerName("");
+      setDeliveryAddress("");
+      setDeliveryPhone("");
       setOrderNote("");
       setStatusFilter("AKTIF");
       notify(`Pesanan #${res.code} masuk ke daftar Pesanan`);
@@ -358,10 +407,13 @@ export default function PosPage() {
   function openCreateMenuModal() {
     setEditingMenuId(null);
     setFormMenuName("");
-    setFormMenuCat("paket");
+    setFormMenuCat(dynamicCategories[0]?.slug ?? "paket");
     setFormMenuPrice("15000");
     setFormMenuPortions("1");
     setFormMenuDesc("");
+    setFormMenuImageUrl("");
+    setFormMenuStorageId(null);
+    setFormMenuPreviewUrl(null);
     setFormMenuAvail(true);
     setMenuModalOpen(true);
   }
@@ -373,8 +425,63 @@ export default function PosPage() {
     setFormMenuPrice(String(item.price));
     setFormMenuPortions(String(item.portions));
     setFormMenuDesc(item.desc);
+    setFormMenuImageUrl(item.imageUrl ?? "");
+    setFormMenuStorageId(null);
+    setFormMenuPreviewUrl(item.resolvedImage ?? null);
     setFormMenuAvail(item.available);
     setMenuModalOpen(true);
+  }
+
+  async function handleUploadMenuPhoto(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingPhoto(true);
+    try {
+      const uploadUrl = await generateUploadUrlMut();
+      const res = await fetch(uploadUrl, {
+        method: "POST",
+        headers: { "Content-Type": file.type || "image/jpeg" },
+        body: file,
+      });
+      if (!res.ok) throw new Error("Upload gagal");
+      const { storageId } = (await res.json()) as { storageId: Id<"_storage"> };
+      setFormMenuStorageId(storageId);
+      setFormMenuPreviewUrl(URL.createObjectURL(file));
+      notify("Foto menu berhasil diunggah");
+    } catch {
+      notify("Gagal mengunggah foto menu");
+    } finally {
+      setUploadingPhoto(false);
+      e.target.value = "";
+    }
+  }
+
+  async function handleAddCategory(e: React.FormEvent) {
+    e.preventDefault();
+    if (!newCatName.trim() || addingCat) return;
+    setAddingCat(true);
+    try {
+      const res = await createCategoryMut({ name: newCatName.trim() });
+      if (!res.ok) {
+        notify(res.error);
+      } else {
+        setNewCatName("");
+        notify(`Kategori "${res.name}" ditambahkan`);
+      }
+    } finally {
+      setAddingCat(false);
+    }
+  }
+
+  async function handleDeleteCategory(id: Id<"menuCategories">, slug: string) {
+    const res = await deleteCategoryMut({ id });
+    if (!res.ok) {
+      notify(res.error);
+      return;
+    }
+    if (manageCat === slug) setManageCat("semua");
+    if (menuCat === slug) setMenuCat("semua");
+    notify(`Kategori "${res.name}" dihapus`);
   }
 
   async function handleSaveMenu(e: React.FormEvent) {
@@ -388,10 +495,16 @@ export default function PosPage() {
         price: Number(formMenuPrice) || 0,
         portions: Number(formMenuPortions) || 0,
         desc: formMenuDesc.trim(),
+        imageUrl: formMenuStorageId ? undefined : formMenuImageUrl.trim() || undefined,
+        imageStorageId: formMenuStorageId ?? undefined,
         available: formMenuAvail,
       };
       if (editingMenuId) {
-        await updateMenuMut({ id: editingMenuId, ...payload });
+        await updateMenuMut({
+          id: editingMenuId,
+          ...payload,
+          clearStorageImage: !formMenuStorageId && Boolean(formMenuImageUrl.trim()),
+        });
         notify(`Menu "${payload.name}" diperbarui`);
       } else {
         await createMenuMut(payload);
@@ -624,30 +737,26 @@ export default function PosPage() {
               <div className="catalog-toolbar">
                 <LayoutGroup id="m3-pos-menu-cat">
                   <div className="segmented" role="tablist" aria-label="Kategori Menu">
-                    {(
-                      [
-                        ["semua", "Semua"],
-                        ["paket", "Paketan"],
-                        ["prasmanan", "Prasmanan"],
-                        ["tambahan", "Tambahan"],
-                      ] as const
-                    ).map(([key, label]) => (
+                    {[
+                      { slug: "semua", name: "Semua" },
+                      ...dynamicCategories.map((c) => ({ slug: c.slug, name: c.name })),
+                    ].map((tab) => (
                       <button
-                        key={key}
+                        key={tab.slug}
                         type="button"
                         role="tab"
-                        aria-selected={menuCat === key}
-                        className={`seg-btn ${menuCat === key ? "is-active" : ""}`}
-                        onClick={() => setMenuCat(key)}
+                        aria-selected={menuCat === tab.slug}
+                        className={`seg-btn ${menuCat === tab.slug ? "is-active" : ""}`}
+                        onClick={() => setMenuCat(tab.slug)}
                       >
-                        {menuCat === key && (
+                        {menuCat === tab.slug && (
                           <motion.span
                             layoutId="m3-pos-menu-cat-pill"
                             className="seg-pill-bg"
                             transition={M3_BOUNCY}
                           />
                         )}
-                        {label}
+                        {tab.name}
                       </button>
                     ))}
                   </div>
@@ -661,6 +770,16 @@ export default function PosPage() {
                     placeholder="Cari menu..."
                     aria-label="Cari menu"
                   />
+                  {menuSearch && (
+                    <button
+                      type="button"
+                      className="search-clear-btn"
+                      aria-label="Hapus pencarian"
+                      onClick={() => setMenuSearch("")}
+                    >
+                      ×
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -675,45 +794,61 @@ export default function PosPage() {
                       className={`menu-tile ${qty > 0 ? "is-in-cart" : ""}`}
                       onClick={() => adjustCart(item.slug, 1)}
                     >
-                      <h2 className="menu-name">{item.name}</h2>
-                      <p className="menu-desc">{item.desc}</p>
-                      <div className="menu-tile-bottom">
-                        <span className="menu-price mono">{formatRp(item.price)}</span>
-                        {qty > 0 ? (
-                          <div
-                            className="stepper"
-                            onClick={(e) => e.stopPropagation()}
-                          >
-                            <button
-                              type="button"
-                              className="stepper-btn"
-                              aria-label={`Kurangi ${item.name}`}
-                              onClick={() => adjustCart(item.slug, -1)}
-                            >
-                              −
-                            </button>
-                            <span className="stepper-val mono">{qty}</span>
-                            <button
-                              type="button"
-                              className="stepper-btn"
-                              aria-label={`Tambah ${item.name}`}
-                              onClick={() => adjustCart(item.slug, 1)}
-                            >
-                              +
-                            </button>
-                          </div>
+                      <div className="menu-thumb-wrap">
+                        {item.resolvedImage ? (
+                          <img
+                            src={item.resolvedImage}
+                            alt={item.name}
+                            className="menu-thumb"
+                            loading="lazy"
+                          />
                         ) : (
-                          <button
-                            type="button"
-                            className="btn-add-tile"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              adjustCart(item.slug, 1);
-                            }}
-                          >
-                            + Tambah
-                          </button>
+                          <div className="menu-thumb-fallback">
+                            <WigunaEmblem className="w-8 h-8" />
+                          </div>
                         )}
+                      </div>
+                      <div className="menu-body">
+                        <h2 className="menu-name">{item.name}</h2>
+                        <p className="menu-desc">{item.desc}</p>
+                        <div className="menu-tile-bottom">
+                          <span className="menu-price mono">{formatRp(item.price)}</span>
+                          {qty > 0 ? (
+                            <div
+                              className="stepper"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <button
+                                type="button"
+                                className="stepper-btn"
+                                aria-label={`Kurangi ${item.name}`}
+                                onClick={() => adjustCart(item.slug, -1)}
+                              >
+                                −
+                              </button>
+                              <span className="stepper-val mono">{qty}</span>
+                              <button
+                                type="button"
+                                className="stepper-btn"
+                                aria-label={`Tambah ${item.name}`}
+                                onClick={() => adjustCart(item.slug, 1)}
+                              >
+                                +
+                              </button>
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              className="btn-add-tile"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                adjustCart(item.slug, 1);
+                              }}
+                            >
+                              + Tambah
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </article>
                   );
@@ -737,28 +872,44 @@ export default function PosPage() {
               </div>
 
               <div className="ticket-form">
-                <div className="channel-group" role="radiogroup" aria-label="Sumber Pesanan">
-                  <button
-                    type="button"
-                    className={`channel-btn ${draftChannel === "DI" ? "is-selected" : ""}`}
-                    onClick={() => {
-                      setDraftChannel("DI");
-                      setFulfillment("Makan di Tempat");
-                    }}
-                  >
-                    Langsung
-                  </button>
-                  <button
-                    type="button"
-                    className={`channel-btn ${draftChannel === "WEB" ? "is-selected" : ""}`}
-                    onClick={() => {
-                      setDraftChannel("WEB");
-                      setFulfillment("Ambil di Kedai");
-                    }}
-                  >
-                    Website
-                  </button>
-                </div>
+                <LayoutGroup id="m3-pos-draft-channel">
+                  <div className="channel-group" role="radiogroup" aria-label="Sumber Pesanan">
+                    <button
+                      type="button"
+                      className={`channel-btn ${draftChannel === "DI" ? "is-selected" : ""}`}
+                      onClick={() => {
+                        setDraftChannel("DI");
+                        setFulfillment("Makan di Tempat");
+                      }}
+                    >
+                      {draftChannel === "DI" && (
+                        <motion.span
+                          layoutId="m3-pos-channel-pill"
+                          className="channel-pill-bg"
+                          transition={M3_BOUNCY}
+                        />
+                      )}
+                      Langsung
+                    </button>
+                    <button
+                      type="button"
+                      className={`channel-btn ${draftChannel === "WEB" ? "is-selected" : ""}`}
+                      onClick={() => {
+                        setDraftChannel("WEB");
+                        setFulfillment("Bawa Pulang");
+                      }}
+                    >
+                      {draftChannel === "WEB" && (
+                        <motion.span
+                          layoutId="m3-pos-channel-pill"
+                          className="channel-pill-bg"
+                          transition={M3_BOUNCY}
+                        />
+                      )}
+                      Website
+                    </button>
+                  </div>
+                </LayoutGroup>
 
                 <div className="form-row">
                   <div className="field">
@@ -773,17 +924,13 @@ export default function PosPage() {
                   </div>
                   <div className="field">
                     <label htmlFor="posSauce">Bumbu Kacang</label>
-                    <select
+                    <M3Select
                       id="posSauce"
                       value={sauce}
-                      onChange={(e) => setSauce(e.target.value)}
-                    >
-                      {SAUCE_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={setSauce}
+                      options={SAUCE_SELECT_OPTIONS}
+                      ariaLabel="Pilih Bumbu Kacang"
+                    />
                   </div>
                 </div>
 
@@ -795,7 +942,7 @@ export default function PosPage() {
                 >
                   {showExtra
                     ? "− Sembunyikan jadwal & catatan"
-                    : "+ Tambah jadwal ambil & catatan"}
+                    : "+ Tambah jadwal, delivery & catatan"}
                 </button>
 
                 {showExtra && (
@@ -803,31 +950,49 @@ export default function PosPage() {
                     <div className="form-row">
                       <div className="field">
                         <label htmlFor="posSlot">Jam Ambil</label>
-                        <select
+                        <M3Select
                           id="posSlot"
                           value={pickupSlot}
-                          onChange={(e) => setPickupSlot(e.target.value)}
-                        >
-                          {PICKUP_SLOTS.map((s) => (
-                            <option key={s} value={s}>
-                              {s}
-                            </option>
-                          ))}
-                        </select>
+                          onChange={setPickupSlot}
+                          options={SLOT_SELECT_OPTIONS}
+                          ariaLabel="Pilih Jam Ambil"
+                        />
                       </div>
                       <div className="field">
                         <label htmlFor="posFulfill">Pengambilan</label>
-                        <select
+                        <M3Select
                           id="posFulfill"
                           value={fulfillment}
-                          onChange={(e) => setFulfillment(e.target.value)}
-                        >
-                          <option value="Makan di Tempat">Makan di Tempat</option>
-                          <option value="Ambil di Kedai">Ambil di Kedai</option>
-                          <option value="Kirim Kurir">Kirim Kurir</option>
-                        </select>
+                          onChange={setFulfillment}
+                          options={FULFILL_SELECT_OPTIONS}
+                          ariaLabel="Pilih Cara Pengambilan"
+                        />
                       </div>
                     </div>
+                    {fulfillment === "Delivery Order" && (
+                      <div className="delivery-fields">
+                        <div className="field">
+                          <label htmlFor="posDelivAddr">Alamat Pengantaran</label>
+                          <input
+                            id="posDelivAddr"
+                            type="text"
+                            value={deliveryAddress}
+                            onChange={(e) => setDeliveryAddress(e.target.value)}
+                            placeholder="Alamat tujuan kurir"
+                          />
+                        </div>
+                        <div className="field">
+                          <label htmlFor="posDelivPhone">No. HP / WhatsApp</label>
+                          <input
+                            id="posDelivPhone"
+                            type="tel"
+                            value={deliveryPhone}
+                            onChange={(e) => setDeliveryPhone(e.target.value)}
+                            placeholder="0812-xxxx-xxxx"
+                          />
+                        </div>
+                      </div>
+                    )}
                     <div className="field">
                       <label htmlFor="posNote">Catatan</label>
                       <input
@@ -979,6 +1144,16 @@ export default function PosPage() {
                     placeholder="Cari pesanan..."
                     aria-label="Cari pesanan"
                   />
+                  {orderSearch && (
+                    <button
+                      type="button"
+                      className="search-clear-btn"
+                      aria-label="Hapus pencarian"
+                      onClick={() => setOrderSearch("")}
+                    >
+                      ×
+                    </button>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -1089,6 +1264,14 @@ export default function PosPage() {
                                 {" — "}
                                 <span>{order.sauce}</span>
                                 {order.note ? ` (${order.note})` : ""}
+                                {order.fulfillment === "Delivery Order" &&
+                                  order.deliveryAddress
+                                  ? ` • Antar: ${order.deliveryAddress}${
+                                      order.deliveryPhone
+                                        ? ` (${order.deliveryPhone})`
+                                        : ""
+                                    }`
+                                  : ""}
                               </p>
                             </div>
 
@@ -1203,6 +1386,16 @@ export default function PosPage() {
                         <div className="slip-submeta">
                           {activePackingOrder.fulfillment} •{" "}
                           {activePackingOrder.pickupSlot}
+                          {activePackingOrder.fulfillment === "Delivery Order" &&
+                            activePackingOrder.deliveryAddress && (
+                              <>
+                                <br />
+                                Alamat: {activePackingOrder.deliveryAddress}
+                                {activePackingOrder.deliveryPhone
+                                  ? ` • ${activePackingOrder.deliveryPhone}`
+                                  : ""}
+                              </>
+                            )}
                         </div>
                       </div>
                       <button
@@ -1430,6 +1623,16 @@ export default function PosPage() {
                         <div className="slip-submeta">
                           {activeCashierOrder.fulfillment} •{" "}
                           {activeCashierOrder.sauce}
+                          {activeCashierOrder.fulfillment === "Delivery Order" &&
+                            activeCashierOrder.deliveryAddress && (
+                              <>
+                                <br />
+                                Alamat: {activeCashierOrder.deliveryAddress}
+                                {activeCashierOrder.deliveryPhone
+                                  ? ` • ${activeCashierOrder.deliveryPhone}`
+                                  : ""}
+                              </>
+                            )}
                         </div>
                       </div>
                       <span className="badge-green">
@@ -1632,7 +1835,7 @@ export default function PosPage() {
           </main>
         )}
 
-        {/* VIEW 5: KELOLA MENU KEDAI (ADMIN) */}
+        {/* VIEW 5: KELOLA MENU KEDAI & KATEGORI (ADMIN) */}
         {activeView === "manage_menu" && session.role === "admin" && (
           <main
             className="view-enter"
@@ -1648,30 +1851,26 @@ export default function PosPage() {
               <div className="board-toolbar-left">
                 <LayoutGroup id="m3-pos-manage-cat">
                   <div className="segmented" role="tablist" aria-label="Filter Kategori Kelola Menu">
-                    {(
-                      [
-                        ["semua", "Semua"],
-                        ["paket", "Paketan"],
-                        ["prasmanan", "Prasmanan"],
-                        ["tambahan", "Tambahan"],
-                      ] as const
-                    ).map(([val, label]) => (
+                    {[
+                      { slug: "semua", name: "Semua" },
+                      ...dynamicCategories.map((c) => ({ slug: c.slug, name: c.name })),
+                    ].map((tab) => (
                       <button
-                        key={val}
+                        key={tab.slug}
                         type="button"
                         role="tab"
-                        aria-selected={manageCat === val}
-                        className={`seg-btn ${manageCat === val ? "is-active" : ""}`}
-                        onClick={() => setManageCat(val)}
+                        aria-selected={manageCat === tab.slug}
+                        className={`seg-btn ${manageCat === tab.slug ? "is-active" : ""}`}
+                        onClick={() => setManageCat(tab.slug)}
                       >
-                        {manageCat === val && (
+                        {manageCat === tab.slug && (
                           <motion.span
                             layoutId="m3-pos-manage-cat-pill"
                             className="seg-pill-bg"
                             transition={M3_BOUNCY}
                           />
                         )}
-                        {label}
+                        {tab.name}
                       </button>
                     ))}
                   </div>
@@ -1688,6 +1887,16 @@ export default function PosPage() {
                     placeholder="Cari menu..."
                     aria-label="Cari menu untuk dikelola"
                   />
+                  {manageSearch && (
+                    <button
+                      type="button"
+                      className="search-clear-btn"
+                      aria-label="Hapus pencarian"
+                      onClick={() => setManageSearch("")}
+                    >
+                      ×
+                    </button>
+                  )}
                 </div>
                 <button
                   type="button"
@@ -1697,6 +1906,52 @@ export default function PosPage() {
                   + Tambah Menu
                 </button>
               </div>
+            </div>
+
+            {/* Dynamic Category Manager Bar (Add / Delete Categories) */}
+            <div className="cat-manager-bar" aria-label="Kelola Kategori Menu">
+              <span className="cat-manager-label">Kategori:</span>
+              {dynamicCategories.map((cat) => {
+                const count = (menuItems ?? []).filter(
+                  (m) => m.category === cat.slug
+                ).length;
+                const isPersisted = categories?.some((c) => c._id === cat._id);
+                return (
+                  <span key={cat.slug} className="cat-chip">
+                    <span>{cat.name}</span>
+                    <span className="cat-chip-count mono">({count})</span>
+                    {isPersisted && (
+                      <button
+                        type="button"
+                        className="cat-chip-del"
+                        title={`Hapus kategori ${cat.name}`}
+                        aria-label={`Hapus kategori ${cat.name}`}
+                        onClick={() => handleDeleteCategory(cat._id, cat.slug)}
+                      >
+                        ×
+                      </button>
+                    )}
+                  </span>
+                );
+              })}
+
+              <form className="cat-add-inline" onSubmit={handleAddCategory}>
+                <input
+                  type="text"
+                  value={newCatName}
+                  onChange={(e) => setNewCatName(e.target.value)}
+                  placeholder="Kategori baru..."
+                  aria-label="Nama kategori baru"
+                />
+                <button
+                  type="submit"
+                  className="btn-tonal-sm"
+                  style={{ minHeight: 34, padding: "0 14px", fontSize: 12.5 }}
+                  disabled={addingCat || !newCatName.trim()}
+                >
+                  + Kategori
+                </button>
+              </form>
             </div>
 
             <div className="order-list-wrap">
@@ -1712,12 +1967,6 @@ export default function PosPage() {
                     it.desc.toLowerCase().includes(q);
                   return matchCat && matchQ;
                 });
-
-                const catLabels = {
-                  paket: "Paketan",
-                  prasmanan: "Prasmanan",
-                  tambahan: "Tambahan",
-                } as const;
 
                 if (list.length === 0) {
                   return (
@@ -1744,17 +1993,31 @@ export default function PosPage() {
                           !item.available ? "is-unavailable" : ""
                         }`}
                       >
-                        <div className="olr-left">
-                          <div className="olr-id-line">
-                            <strong className="olr-customer">{item.name}</strong>
-                            <span className="badge-muted">
-                              {catLabels[item.category]}
-                            </span>
-                            {!item.available && (
-                              <span className="badge-alert">Habis</span>
-                            )}
+                        <div className="manage-row-main">
+                          {item.resolvedImage ? (
+                            <img
+                              src={item.resolvedImage}
+                              alt={item.name}
+                              className="manage-thumb"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="manage-thumb" style={{ display: "grid", placeItems: "center" }}>
+                              <WigunaEmblem className="w-5 h-5" />
+                            </div>
+                          )}
+                          <div className="olr-left">
+                            <div className="olr-id-line">
+                              <strong className="olr-customer">{item.name}</strong>
+                              <span className="badge-muted">
+                                {categoryNameMap.get(item.category) ?? item.category}
+                              </span>
+                              {!item.available && (
+                                <span className="badge-alert">Habis</span>
+                              )}
+                            </div>
+                            <p className="olr-items">{item.desc}</p>
                           </div>
-                          <p className="olr-items">{item.desc}</p>
                         </div>
 
                         <div className="manage-menu-actions">
@@ -1846,19 +2109,13 @@ export default function PosPage() {
               <div className="form-row">
                 <div className="field">
                   <label htmlFor="mCat">Kategori</label>
-                  <select
+                  <M3Select
                     id="mCat"
                     value={formMenuCat}
-                    onChange={(e) =>
-                      setFormMenuCat(
-                        e.target.value as "paket" | "prasmanan" | "tambahan"
-                      )
-                    }
-                  >
-                    <option value="paket">Paketan</option>
-                    <option value="prasmanan">Prasmanan Satuan</option>
-                    <option value="tambahan">Bumbu & Minuman</option>
-                  </select>
+                    onChange={setFormMenuCat}
+                    options={categorySelectOptions}
+                    ariaLabel="Pilih Kategori Menu"
+                  />
                 </div>
 
                 <div className="field">
@@ -1892,14 +2149,13 @@ export default function PosPage() {
 
                 <div className="field">
                   <label htmlFor="mAvail">Status Ketersediaan</label>
-                  <select
+                  <M3Select
                     id="mAvail"
                     value={formMenuAvail ? "true" : "false"}
-                    onChange={(e) => setFormMenuAvail(e.target.value === "true")}
-                  >
-                    <option value="true">Tersedia</option>
-                    <option value="false">Habis (Disembunyikan)</option>
-                  </select>
+                    onChange={(val) => setFormMenuAvail(val === "true")}
+                    options={AVAIL_SELECT_OPTIONS}
+                    ariaLabel="Status Ketersediaan Menu"
+                  />
                 </div>
               </div>
 
@@ -1915,11 +2171,57 @@ export default function PosPage() {
                 />
               </div>
 
+              <div className="field">
+                <label>Foto Menu (Upload atau URL)</label>
+                <div className="photo-upload-row">
+                  {formMenuPreviewUrl ? (
+                    <img
+                      src={formMenuPreviewUrl}
+                      alt="Pratinjau foto menu"
+                      className="photo-preview-thumb"
+                    />
+                  ) : (
+                    <div
+                      className="photo-preview-thumb"
+                      style={{ display: "grid", placeItems: "center" }}
+                    >
+                      <WigunaEmblem className="w-6 h-6" />
+                    </div>
+                  )}
+                  <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1, minWidth: 0 }}>
+                    <label
+                      className="btn-tonal-sm"
+                      style={{ cursor: "pointer", alignSelf: "flex-start", minHeight: 34, fontSize: 12.5 }}
+                    >
+                      {uploadingPhoto ? "Mengunggah..." : "Upload Foto"}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleUploadMenuPhoto}
+                        style={{ display: "none" }}
+                        disabled={uploadingPhoto}
+                      />
+                    </label>
+                    <input
+                      type="text"
+                      value={formMenuImageUrl}
+                      onChange={(e) => {
+                        setFormMenuImageUrl(e.target.value);
+                        setFormMenuStorageId(null);
+                        setFormMenuPreviewUrl(e.target.value.trim() || null);
+                      }}
+                      placeholder="/images/menu/pkt-4.jpg atau https://..."
+                      aria-label="URL foto menu"
+                    />
+                  </div>
+                </div>
+              </div>
+
               <div className="dialog-actions" style={{ marginTop: 6 }}>
                 <button
                   type="button"
                   className="btn-secondary-sm"
-                  disabled={savingMenu}
+                  disabled={savingMenu || uploadingPhoto}
                   onClick={() => setMenuModalOpen(false)}
                 >
                   Batal
@@ -1927,7 +2229,7 @@ export default function PosPage() {
                 <button
                   type="submit"
                   className="btn-primary-sm"
-                  disabled={savingMenu || !formMenuName.trim()}
+                  disabled={savingMenu || uploadingPhoto || !formMenuName.trim()}
                 >
                   {savingMenu
                     ? "Menyimpan..."
@@ -2009,6 +2311,18 @@ export default function PosPage() {
                   {labelOrder.pickupSlot} • {labelOrder.fulfillment}
                 </strong>
               </div>
+              {labelOrder.fulfillment === "Delivery Order" &&
+                labelOrder.deliveryAddress && (
+                  <div className="thermal-row">
+                    <span>Alamat</span>
+                    <strong style={{ textAlign: "right", maxWidth: "65%" }}>
+                      {labelOrder.deliveryAddress}
+                      {labelOrder.deliveryPhone
+                        ? ` (${labelOrder.deliveryPhone})`
+                        : ""}
+                    </strong>
+                  </div>
+                )}
               <div
                 style={{
                   borderTop: "1px dashed var(--border-strong)",

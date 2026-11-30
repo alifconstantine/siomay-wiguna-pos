@@ -10,6 +10,14 @@ export const SAUCE_OPTIONS = [
   "Tanpa Pedas (Manis)",
 ] as const;
 
+export const FULFILLMENT_OPTIONS = [
+  "Makan di Tempat",
+  "Bawa Pulang",
+  "Delivery Order",
+] as const;
+
+export type FulfillmentType = (typeof FULFILLMENT_OPTIONS)[number];
+
 export const PICKUP_SLOTS = [
   "Sekarang",
   "12:30 WIB",
@@ -32,6 +40,8 @@ export interface OrderRecord {
   customer: string;
   pickupSlot: string;
   fulfillment: string;
+  deliveryAddress?: string;
+  deliveryPhone?: string;
   sauce: string;
   note: string;
   createdAtText: string;

@@ -12,16 +12,18 @@ import {
   CheckIcon,
   QrCodeIcon,
   SearchIcon,
+  WigunaEmblem,
 } from "@/components/Icons";
+import { M3Select } from "@/components/M3Select";
 import { MenuGridSkeleton } from "@/components/Skeletons";
 import {
   CUSTOMER_CART_KEY,
   formatRp,
+  FULFILLMENT_OPTIONS,
+  type FulfillmentType,
   MY_ORDER_CODE_KEY,
   SAUCE_OPTIONS,
 } from "@/lib/format";
-
-type CategoryFilter = "semua" | "paket" | "prasmanan" | "tambahan";
 
 interface CartLine {
   menuSlug: string;
@@ -35,22 +37,26 @@ const M3_SPRING = {
   mass: 0.85,
 };
 
+const SAUCE_SELECT_OPTIONS = SAUCE_OPTIONS.map((s) => ({ value: s, label: s }));
+
 function CustomerOrderInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { mobileTab, setMobileTab, setCartSummary } = useCustomerUi();
 
   const menuItems = useQuery(api.menu.listMenu);
+  const categories = useQuery(api.menu.listCategories);
   const createVerifiedOrder = useMutation(api.orders.createVerifiedWebsiteOrder);
 
-  const [category, setCategory] = useState<CategoryFilter>("semua");
+  const [category, setCategory] = useState<string>("semua");
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState<CartLine[]>([]);
   const [cartHydrated, setCartHydrated] = useState(false);
   const [customerName, setCustomerName] = useState("");
-  const [fulfillment, setFulfillment] = useState<
-    "Makan di Tempat" | "Ambil di Kedai"
-  >("Makan di Tempat");
+  const [fulfillment, setFulfillment] =
+    useState<FulfillmentType>("Makan di Tempat");
+  const [deliveryAddress, setDeliveryAddress] = useState("");
+  const [deliveryPhone, setDeliveryPhone] = useState("");
   const [sauce, setSauce] = useState<string>(SAUCE_OPTIONS[0]);
   const [note, setNote] = useState("");
 
@@ -87,6 +93,18 @@ function CustomerOrderInner() {
     }
   }, [searchParams, setMobileTab]);
 
+  const categoryTabs = useMemo(() => {
+    const dynamic =
+      categories && categories.length > 0
+        ? categories.map((c) => ({ slug: c.slug, name: c.name }))
+        : [
+            { slug: "paket", name: "Paketan" },
+            { slug: "prasmanan", name: "Prasmanan" },
+            { slug: "tambahan", name: "Tambahan" },
+          ];
+    return [{ slug: "semua", name: "Semua" }, ...dynamic];
+  }, [categories]);
+
   const filteredMenu = useMemo(() => {
     if (!menuItems) return [];
     const q = search.trim().toLowerCase();
@@ -121,7 +139,6 @@ function CustomerOrderInner() {
   const totalItems = resolvedCart.reduce((sum, it) => sum + it.qty, 0);
   const totalAmount = resolvedCart.reduce((sum, it) => sum + it.lineTotal, 0);
 
-  // Sync cart totals to persistent floating pill dock
   useEffect(() => {
     setCartSummary(totalItems, totalAmount);
   }, [totalItems, totalAmount, setCartSummary]);
@@ -146,6 +163,16 @@ function CustomerOrderInner() {
       );
       return;
     }
+    if (fulfillment === "Delivery Order") {
+      if (!deliveryAddress.trim()) {
+        setErrorMsg("Masukkan alamat pengantaran untuk Delivery Order.");
+        return;
+      }
+      if (!deliveryPhone.trim()) {
+        setErrorMsg("Masukkan nomor HP / WhatsApp yang dapat dihubungi kurir.");
+        return;
+      }
+    }
     setPaymentModalOpen(true);
   }
 
@@ -157,6 +184,10 @@ function CustomerOrderInner() {
       const res = await createVerifiedOrder({
         customer: customerName.trim(),
         fulfillment,
+        deliveryAddress:
+          fulfillment === "Delivery Order" ? deliveryAddress.trim() : undefined,
+        deliveryPhone:
+          fulfillment === "Delivery Order" ? deliveryPhone.trim() : undefined,
         sauce,
         note: note.trim(),
         paymentMethod: payMethod,
@@ -204,30 +235,25 @@ function CustomerOrderInner() {
                   role="tablist"
                   aria-label="Kategori Menu"
                 >
-                  {(
-                    [
-                      ["semua", "Semua"],
-                      ["paket", "Paketan"],
-                      ["prasmanan", "Prasmanan"],
-                      ["tambahan", "Tambahan"],
-                    ] as const
-                  ).map(([key, label]) => (
+                  {categoryTabs.map((tab) => (
                     <button
-                      key={key}
+                      key={tab.slug}
                       type="button"
                       role="tab"
-                      aria-selected={category === key}
-                      className={`seg-btn ${category === key ? "is-active" : ""}`}
-                      onClick={() => setCategory(key)}
+                      aria-selected={category === tab.slug}
+                      className={`seg-btn ${
+                        category === tab.slug ? "is-active" : ""
+                      }`}
+                      onClick={() => setCategory(tab.slug)}
                     >
-                      {category === key && (
+                      {category === tab.slug && (
                         <motion.span
                           layoutId="m3-cust-cat-pill"
                           className="seg-pill-bg"
                           transition={M3_SPRING}
                         />
                       )}
-                      {label}
+                      {tab.name}
                     </button>
                   ))}
                 </div>
@@ -243,6 +269,16 @@ function CustomerOrderInner() {
                 placeholder="Cari menu siomay..."
                 aria-label="Cari menu"
               />
+              {search && (
+                <button
+                  type="button"
+                  className="search-clear-btn"
+                  aria-label="Hapus pencarian"
+                  onClick={() => setSearch("")}
+                >
+                  ×
+                </button>
+              )}
             </div>
           </div>
 
@@ -264,47 +300,63 @@ function CustomerOrderInner() {
                     className={`menu-tile ${qty > 0 ? "is-in-cart" : ""}`}
                     onClick={() => adjustCart(item.slug, 1)}
                   >
-                    <h2 className="menu-name">{item.name}</h2>
-                    <p className="menu-desc">{item.desc}</p>
-                    <div className="menu-tile-bottom">
-                      <span className="menu-price mono">
-                        {formatRp(item.price)}
-                      </span>
-                      {qty > 0 ? (
-                        <div
-                          className="stepper"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <button
-                            type="button"
-                            className="stepper-btn"
-                            aria-label={`Kurangi ${item.name}`}
-                            onClick={() => adjustCart(item.slug, -1)}
-                          >
-                            −
-                          </button>
-                          <span className="stepper-val mono">{qty}</span>
-                          <button
-                            type="button"
-                            className="stepper-btn"
-                            aria-label={`Tambah ${item.name}`}
-                            onClick={() => adjustCart(item.slug, 1)}
-                          >
-                            +
-                          </button>
-                        </div>
+                    <div className="menu-thumb-wrap">
+                      {item.resolvedImage ? (
+                        <img
+                          src={item.resolvedImage}
+                          alt={item.name}
+                          className="menu-thumb"
+                          loading="lazy"
+                        />
                       ) : (
-                        <button
-                          type="button"
-                          className="btn-add-tile"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            adjustCart(item.slug, 1);
-                          }}
-                        >
-                          + Tambah
-                        </button>
+                        <div className="menu-thumb-fallback">
+                          <WigunaEmblem className="w-8 h-8" />
+                        </div>
                       )}
+                    </div>
+                    <div className="menu-body">
+                      <h2 className="menu-name">{item.name}</h2>
+                      <p className="menu-desc">{item.desc}</p>
+                      <div className="menu-tile-bottom">
+                        <span className="menu-price mono">
+                          {formatRp(item.price)}
+                        </span>
+                        {qty > 0 ? (
+                          <div
+                            className="stepper"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <button
+                              type="button"
+                              className="stepper-btn"
+                              aria-label={`Kurangi ${item.name}`}
+                              onClick={() => adjustCart(item.slug, -1)}
+                            >
+                              −
+                            </button>
+                            <span className="stepper-val mono">{qty}</span>
+                            <button
+                              type="button"
+                              className="stepper-btn"
+                              aria-label={`Tambah ${item.name}`}
+                              onClick={() => adjustCart(item.slug, 1)}
+                            >
+                              +
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn-add-tile"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              adjustCart(item.slug, 1);
+                            }}
+                          >
+                            + Tambah
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </article>
                 );
@@ -338,30 +390,36 @@ function CustomerOrderInner() {
           </div>
 
           <div className="ticket-form">
-            <div
-              className="channel-group"
-              role="radiogroup"
-              aria-label="Cara Pengambilan"
-            >
-              <button
-                type="button"
-                className={`channel-btn ${
-                  fulfillment === "Makan di Tempat" ? "is-selected" : ""
-                }`}
-                onClick={() => setFulfillment("Makan di Tempat")}
+            <LayoutGroup id="m3-cust-fulfillment">
+              <div
+                className="channel-group channel-group--3"
+                role="radiogroup"
+                aria-label="Cara Pengambilan"
               >
-                Makan di Tempat
-              </button>
-              <button
-                type="button"
-                className={`channel-btn ${
-                  fulfillment === "Ambil di Kedai" ? "is-selected" : ""
-                }`}
-                onClick={() => setFulfillment("Ambil di Kedai")}
-              >
-                Bawa Pulang
-              </button>
-            </div>
+                {FULFILLMENT_OPTIONS.map((opt) => (
+                  <button
+                    key={opt}
+                    type="button"
+                    className={`channel-btn ${
+                      fulfillment === opt ? "is-selected" : ""
+                    }`}
+                    onClick={() => {
+                      setFulfillment(opt);
+                      if (errorMsg) setErrorMsg(null);
+                    }}
+                  >
+                    {fulfillment === opt && (
+                      <motion.span
+                        layoutId="m3-cust-fulfill-pill"
+                        className="channel-pill-bg"
+                        transition={M3_SPRING}
+                      />
+                    )}
+                    {opt === "Delivery Order" ? "Delivery" : opt}
+                  </button>
+                ))}
+              </div>
+            </LayoutGroup>
 
             <div className="form-row">
               <div className="field">
@@ -379,19 +437,55 @@ function CustomerOrderInner() {
               </div>
               <div className="field">
                 <label htmlFor="custSauce">Bumbu Kacang</label>
-                <select
+                <M3Select
                   id="custSauce"
                   value={sauce}
-                  onChange={(e) => setSauce(e.target.value)}
-                >
-                  {SAUCE_OPTIONS.map((opt) => (
-                    <option key={opt} value={opt}>
-                      {opt}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setSauce}
+                  options={SAUCE_SELECT_OPTIONS}
+                  ariaLabel="Pilih Bumbu Kacang"
+                />
               </div>
             </div>
+
+            <AnimatePresence initial={false}>
+              {fulfillment === "Delivery Order" && (
+                <motion.div
+                  className="delivery-fields"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2 }}
+                  style={{ overflow: "hidden" }}
+                >
+                  <div className="field">
+                    <label htmlFor="custAddress">Alamat Pengantaran</label>
+                    <input
+                      id="custAddress"
+                      type="text"
+                      value={deliveryAddress}
+                      onChange={(e) => {
+                        setDeliveryAddress(e.target.value);
+                        if (errorMsg) setErrorMsg(null);
+                      }}
+                      placeholder="Jl. Siliwangi No. 12, patokan..."
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="custPhone">No. HP / WhatsApp</label>
+                    <input
+                      id="custPhone"
+                      type="tel"
+                      value={deliveryPhone}
+                      onChange={(e) => {
+                        setDeliveryPhone(e.target.value);
+                        if (errorMsg) setErrorMsg(null);
+                      }}
+                      placeholder="0812-xxxx-xxxx"
+                    />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <div className="field">
               <label htmlFor="custNote">Catatan (Opsional)</label>
@@ -521,10 +615,18 @@ function CustomerOrderInner() {
                   color: "var(--md-sys-color-on-surface-variant)",
                 }}
               >
-                Pesanan atas nama <strong>{customerName.trim()}</strong> akan
-                langsung masuk ke dapur Siomay Wiguna setelah pembayaran
-                terverifikasi.
+                Pesanan <strong>{fulfillment}</strong> atas nama{" "}
+                <strong>{customerName.trim()}</strong> akan langsung masuk ke
+                dapur Siomay Wiguna setelah pembayaran terverifikasi.
               </p>
+
+              {fulfillment === "Delivery Order" && (
+                <div className="delivery-info-box">
+                  <strong>Alamat Pengantaran:</strong> {deliveryAddress.trim()}
+                  <br />
+                  <strong>Kontak:</strong> {deliveryPhone.trim()}
+                </div>
+              )}
 
               <div
                 className="channel-group"

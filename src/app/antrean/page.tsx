@@ -170,7 +170,18 @@ function QueueContent() {
                         : "Bayar di Kasir"}
                     </span>
                   </div>
-                  <p className="tracker-customer">{trackedOrder.customer}</p>
+                  <p className="tracker-customer">
+                    {trackedOrder.customer} • {trackedOrder.fulfillment}
+                  </p>
+                  {trackedOrder.fulfillment === "Delivery Order" &&
+                    trackedOrder.deliveryAddress && (
+                      <p className="tracker-status-msg">
+                        Alamat: {trackedOrder.deliveryAddress}
+                        {trackedOrder.deliveryPhone
+                          ? ` (${trackedOrder.deliveryPhone})`
+                          : ""}
+                      </p>
+                    )}
                   <p className="tracker-status-msg">
                     {statusText[trackedOrder.status]}
                   </p>

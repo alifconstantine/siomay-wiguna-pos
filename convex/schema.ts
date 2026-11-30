@@ -2,13 +2,21 @@ import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
 export default defineSchema({
+  menuCategories: defineTable({
+    slug: v.string(),
+    name: v.string(),
+    sortOrder: v.number(),
+  }).index("by_slug", ["slug"]),
+
   menuItems: defineTable({
     slug: v.string(),
     name: v.string(),
-    category: v.union(v.literal("paket"), v.literal("prasmanan"), v.literal("tambahan")),
+    category: v.string(),
     price: v.number(),
     portions: v.number(),
     desc: v.string(),
+    imageUrl: v.optional(v.string()),
+    imageStorageId: v.optional(v.id("_storage")),
     available: v.boolean(),
     sortOrder: v.number(),
   }).index("by_slug", ["slug"]),
@@ -19,6 +27,8 @@ export default defineSchema({
     customer: v.string(),
     pickupSlot: v.string(),
     fulfillment: v.string(),
+    deliveryAddress: v.optional(v.string()),
+    deliveryPhone: v.optional(v.string()),
     sauce: v.string(),
     note: v.string(),
     createdAtText: v.string(),

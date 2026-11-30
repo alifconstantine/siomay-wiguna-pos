@@ -3,12 +3,14 @@ export function MenuGridSkeleton({ count = 6 }: { count?: number }) {
     <>
       {Array.from({ length: count }).map((_, idx) => (
         <div key={idx} className="menu-tile skel-card" aria-hidden="true">
-          <div className="skel skel-line" style={{ width: "68%", height: 18 }} />
-          <div className="skel skel-line" style={{ width: "92%", height: 13 }} />
-          <div className="skel skel-line" style={{ width: "58%", height: 13 }} />
-          <div className="menu-tile-bottom">
-            <div className="skel skel-line" style={{ width: 82, height: 18 }} />
-            <div className="skel skel-pill" style={{ width: 96, height: 36 }} />
+          <div className="menu-thumb-wrap skel" />
+          <div className="menu-body">
+            <div className="skel skel-line" style={{ width: "68%", height: 18 }} />
+            <div className="skel skel-line" style={{ width: "92%", height: 13 }} />
+            <div className="menu-tile-bottom">
+              <div className="skel skel-line" style={{ width: 82, height: 18 }} />
+              <div className="skel skel-pill" style={{ width: 96, height: 36 }} />
+            </div>
           </div>
         </div>
       ))}

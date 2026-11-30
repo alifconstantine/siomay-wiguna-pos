@@ -134,9 +134,19 @@ function CustomerMobilePillDock() {
                       mass: 0.75,
                     }}
                   >
-                    <span className="price-callout-val mono">
+                    <motion.span
+                      key={cartTotal}
+                      initial={{ scale: 0.86 }}
+                      animate={{ scale: 1 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 560,
+                        damping: 20,
+                      }}
+                      className="price-callout-val mono"
+                    >
                       {formatRp(cartTotal)}
-                    </span>
+                    </motion.span>
                   </motion.button>
                 )}
               </AnimatePresence>
