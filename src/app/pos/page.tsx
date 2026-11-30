@@ -173,6 +173,7 @@ export default function PosPage() {
   const [formMenuImageUrl, setFormMenuImageUrl] = useState("");
   const [formMenuStorageId, setFormMenuStorageId] = useState<Id<"_storage"> | null>(null);
   const [formMenuPreviewUrl, setFormMenuPreviewUrl] = useState<string | null>(null);
+  const [formMenuClearedImage, setFormMenuClearedImage] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [formMenuAvail, setFormMenuAvail] = useState(true);
   const [savingMenu, setSavingMenu] = useState(false);
@@ -414,6 +415,7 @@ export default function PosPage() {
     setFormMenuImageUrl("");
     setFormMenuStorageId(null);
     setFormMenuPreviewUrl(null);
+    setFormMenuClearedImage(false);
     setFormMenuAvail(true);
     setMenuModalOpen(true);
   }
@@ -428,6 +430,7 @@ export default function PosPage() {
     setFormMenuImageUrl(item.imageUrl ?? "");
     setFormMenuStorageId(null);
     setFormMenuPreviewUrl(item.resolvedImage ?? null);
+    setFormMenuClearedImage(false);
     setFormMenuAvail(item.available);
     setMenuModalOpen(true);
   }
@@ -503,7 +506,9 @@ export default function PosPage() {
         await updateMenuMut({
           id: editingMenuId,
           ...payload,
-          clearStorageImage: !formMenuStorageId && Boolean(formMenuImageUrl.trim()),
+          clearStorageImage:
+            formMenuClearedImage ||
+            (!formMenuStorageId && Boolean(formMenuImageUrl.trim())),
         });
         notify(`Menu "${payload.name}" diperbarui`);
       } else {
@@ -2189,25 +2194,46 @@ export default function PosPage() {
                     </div>
                   )}
                   <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1, minWidth: 0 }}>
-                    <label
-                      className="btn-tonal-sm"
-                      style={{ cursor: "pointer", alignSelf: "flex-start", minHeight: 34, fontSize: 12.5 }}
-                    >
-                      {uploadingPhoto ? "Mengunggah..." : "Upload Foto"}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handleUploadMenuPhoto}
-                        style={{ display: "none" }}
-                        disabled={uploadingPhoto}
-                      />
-                    </label>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                      <label
+                        className="btn-tonal-sm"
+                        style={{ cursor: "pointer", minHeight: 34, fontSize: 12.5 }}
+                      >
+                        {uploadingPhoto ? "Mengunggah..." : "Upload Foto"}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={(ev) => {
+                            setFormMenuClearedImage(false);
+                            void handleUploadMenuPhoto(ev);
+                          }}
+                          style={{ display: "none" }}
+                          disabled={uploadingPhoto}
+                        />
+                      </label>
+                      {formMenuPreviewUrl && (
+                        <button
+                          type="button"
+                          className="btn-ghost-sm"
+                          style={{ minHeight: 34, color: "var(--md-sys-color-error)" }}
+                          onClick={() => {
+                            setFormMenuImageUrl("");
+                            setFormMenuStorageId(null);
+                            setFormMenuPreviewUrl(null);
+                            setFormMenuClearedImage(true);
+                          }}
+                        >
+                          Hapus Foto
+                        </button>
+                      )}
+                    </div>
                     <input
                       type="text"
                       value={formMenuImageUrl}
                       onChange={(e) => {
                         setFormMenuImageUrl(e.target.value);
                         setFormMenuStorageId(null);
+                        setFormMenuClearedImage(false);
                         setFormMenuPreviewUrl(e.target.value.trim() || null);
                       }}
                       placeholder="/images/menu/pkt-4.jpg atau https://..."

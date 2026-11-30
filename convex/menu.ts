@@ -174,9 +174,15 @@ export const updateMenuItem = mutation({
     };
 
     if (args.imageStorageId) {
+      if (existing.imageStorageId && existing.imageStorageId !== args.imageStorageId) {
+        await ctx.storage.delete(existing.imageStorageId).catch(() => {});
+      }
       patch.imageStorageId = args.imageStorageId;
       patch.imageUrl = undefined;
     } else if (args.clearStorageImage) {
+      if (existing.imageStorageId) {
+        await ctx.storage.delete(existing.imageStorageId).catch(() => {});
+      }
       patch.imageStorageId = undefined;
       patch.imageUrl = args.imageUrl?.trim() || undefined;
     } else if (args.imageUrl !== undefined) {
@@ -203,6 +209,9 @@ export const deleteMenuItem = mutation({
   handler: async (ctx, args) => {
     const item = await ctx.db.get(args.id);
     if (!item) return { ok: false };
+    if (item.imageStorageId) {
+      await ctx.storage.delete(item.imageStorageId).catch(() => {});
+    }
     await ctx.db.delete(item._id);
     return { ok: true };
   },
